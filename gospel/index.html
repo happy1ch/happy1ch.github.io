@@ -306,6 +306,69 @@
       color: #634a07;
     }
 
+    /* ── 성경구절 인용 박스 (개역개정) ── */
+    .scripture-box {
+      background: #fffdf8;
+      border: 1px solid #ebdcc1;
+      border-left: 5px solid var(--gold);
+      border-radius: 4px 14px 14px 4px;
+      padding: 20px 22px 16px;
+      margin: 22px 0;
+      font-family: var(--font-serif);
+      font-size: 1.04rem;
+      line-height: 2;
+      color: #2a3442;
+    }
+
+    .scripture-box blockquote {
+      font-family: inherit;
+    }
+
+    .scripture-box.compact {
+      padding: 14px 16px 12px;
+      margin: 16px 0 0;
+      font-size: 0.97rem;
+      line-height: 1.85;
+    }
+
+    .scripture-ref {
+      display: block;
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-align: right;
+      letter-spacing: 0.01em;
+    }
+
+    .scripture-ref .ver {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .hero-verse {
+      display: inline-block;
+      margin: 28px auto 0;
+      padding: 14px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.9;
+      color: #ffe6a8;
+    }
+
+    .hero-verse span {
+      display: block;
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #a9bcd8;
+    }
+
     /* ── INTERACTIVE PARABLE TABS ── */
     .parable-section {
       background: #ffffff;
@@ -603,6 +666,17 @@
       .hero-sub {
         color: #555;
       }
+      .hero-verse {
+        color: #000;
+        border-color: #ccc;
+      }
+      .hero-verse span {
+        color: #555;
+      }
+      .scripture-box {
+        background: #fff;
+        page-break-inside: avoid;
+      }
       .prayer-card {
         background: #f9f9f9;
         color: #000;
@@ -709,6 +783,10 @@
       <span class="hero-pill">⚓ 하나님의 주권적 은혜</span>
       <span class="hero-pill">🕊️ 성령의 효력 있는 부르심</span>
     </div>
+    <div class="hero-verse">
+      “수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라”
+      <span>마태복음 11:28 · 개역개정</span>
+    </div>
   </section>
 
   <!-- MAIN CONTENT CONTAINER -->
@@ -733,6 +811,10 @@
       <div class="highlight-box gold">
         "내가 믿어주려고 결심한 것이 아니라, 하나님께서 먼저 내 굳었던 마음에 빛을 비추어 주셨기에 비로소 그분을 바라보게 되는 것입니다."
       </div>
+      <figure class="scripture-box">
+        <blockquote>“나를 보내신 아버지께서 이끌지 아니하시면 아무도 내게 올 수 없으니 오는 그를 내가 마지막 날에 다시 살리리라”</blockquote>
+        <figcaption class="scripture-ref">요한복음 6:44 · <span class="ver">개역개정</span></figcaption>
+      </figure>
     </article>
 
     <!-- STEP 2: 우리의 진짜 상태 : 영적 파산 -->
@@ -748,6 +830,21 @@
         마치 거센 파도가 몰아치는 깊은 바다에 빠져, 스스로는 아무리 허우적대도 헤엄쳐 나올 힘이 전혀 없는 사람과 같습니다. 
         우리는 스스로 문을 열고 걸어 나올 수 없는 자들이었습니다.
       </p>
+      <p>
+        성경은 이 상태를 한 치도 숨기지 않고 이렇게 밝힙니다.
+      </p>
+      <figure class="scripture-box compact">
+        <blockquote>“내가 주께만 범죄하여 주의 목전에 악을 행하였사오니 주께서 말씀하실 때에 의로우시다 하고 주께서 심판하실 때에 순전하시다 하리이다”</blockquote>
+        <figcaption class="scripture-ref">시편 51:4 · <span class="ver">개역개정</span></figcaption>
+      </figure>
+      <figure class="scripture-box compact">
+        <blockquote>“모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니”</blockquote>
+        <figcaption class="scripture-ref">로마서 3:23 · <span class="ver">개역개정</span></figcaption>
+      </figure>
+      <figure class="scripture-box compact">
+        <blockquote>“죄의 삯은 사망이요 하나님의 은사는 그리스도 예수 우리 주 안에 있는 영생이니라”</blockquote>
+        <figcaption class="scripture-ref">로마서 6:23 · <span class="ver">개역개정</span></figcaption>
+      </figure>
     </article>
 
     <!-- STEP 3: 값없는 구원 : 십자가의 은혜 -->
@@ -762,9 +859,14 @@
         예수님께서 십자가에서 흘리신 보혈로 우리가 감당할 수 없던 모든 죄의 빚을 100% 대신 갚아 주셨습니다. 
         구원은 우리가 사거나 만드는 것이 아니라, 하나님께서 값없이 거저 건네주시는 선물입니다.
       </p>
-      <div class="highlight-box">
-        "너희는 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니 이것은 너희에게서 난 것이 아니요 하나님의 선물이라" (에베소서 2장 8절)
-      </div>
+      <figure class="scripture-box">
+        <blockquote>“하나님이 죄를 알지도 못하신 이를 우리를 대신하여 죄로 삼으신 것은 우리로 하여금 그 안에서 하나님의 의가 되게 하려 하심이라”</blockquote>
+        <figcaption class="scripture-ref">고린도후서 5:21 · <span class="ver">개역개정</span></figcaption>
+      </figure>
+      <figure class="scripture-box">
+        <blockquote>“너희는 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니 이것은 너희에게서 난 것이 아니요 하나님의 선물이라 행위에서 난 것이 아니니 이는 누구든지 자랑하지 못하게 함이라”</blockquote>
+        <figcaption class="scripture-ref">에베소서 2:8-9 · <span class="ver">개역개정</span></figcaption>
+      </figure>
     </article>
 
     <!-- STEP 4: INTERACTIVE PARABLE TABS -->
@@ -792,6 +894,10 @@
           💡 <strong>복음의 진실:</strong> 나를 살린 것은 내 손아귀의 힘(믿음의 공로)이 아니라, 위에서 던져진 밧줄(예수 그리스도의 십자가)입니다. 
           그리고 마비되었던 손에 힘을 불어넣어 그 밧줄을 쥐게 하신 분은 바로 성령 하나님이십니다.
         </div>
+        <figure class="scripture-box compact">
+          <blockquote>“아버지께서 내게 주시는 자는 다 내게로 올 것이요 내게 오는 자는 내가 결코 내쫓지 아니하리라”</blockquote>
+          <figcaption class="scripture-ref">요한복음 6:37 · <span class="ver">개역개정</span></figcaption>
+        </figure>
       </div>
 
       <!-- TAB 2: 제세동기 -->
@@ -805,6 +911,10 @@
           💡 <strong>복음의 진실:</strong> 영적으로 죽어 있던 우리가 스스로 하나님을 찾아갈 수는 없습니다. 
           성령께서 먼저 내 죽은 영혼에 생명의 호흡을 불어넣으셨기에, 비로소 내 마음에 "예수님이 필요하다"는 갈망이 살아 움직이는 것입니다.
         </div>
+        <figure class="scripture-box compact">
+          <blockquote>“그는 허물과 죄로 죽었던 너희를 살리셨도다”</blockquote>
+          <figcaption class="scripture-ref">에베소서 2:1 · <span class="ver">개역개정</span></figcaption>
+        </figure>
       </div>
 
       <!-- TAB 3: 녹슨 빗장 -->
@@ -818,6 +928,10 @@
           💡 <strong>복음의 진실:</strong> 영접은 내가 억지로 결심해서 쇠문을 연 것이 아닙니다. 
           주님의 복음과 성령의 따뜻한 은혜가 내 고집스러운 마음에 닿아, '그분을 맞이하고 싶다'는 소원을 일으켜 주셨기에 문이 열린 것입니다.
         </div>
+        <figure class="scripture-box compact">
+          <blockquote>“또 새 영을 너희 속에 두고 새 마음을 너희에게 주되 너희 육신에서 굳은 마음을 제거하고 부드러운 마음을 줄 것이며”</blockquote>
+          <figcaption class="scripture-ref">에스겔 36:26 · <span class="ver">개역개정</span></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -833,8 +947,12 @@
         예수님을 영접한다는 것은 <strong>'내가 하나님을 믿어주는 선행'이 아닙니다.</strong><br>
         나의 의와 고집을 완전히 내려놓고, 나를 위해 던져진 유일한 구원의 밧줄이신 예수 그리스도를 온 힘을 다해 붙잡으며 나를 내던지는 거룩한 항복입니다.
       </p>
+      <figure class="scripture-box">
+        <blockquote>“내가 이미 얻었다 함도 아니요 온전히 이루었다 함도 아니라 오직 내가 그리스도 예수께 잡힌 바 된 그것을 잡으려고 달려가노라”</blockquote>
+        <figcaption class="scripture-ref">빌립보서 3:12 · <span class="ver">개역개정</span></figcaption>
+      </figure>
       <div class="highlight-box gold">
-        "내가 그리스도를 붙잡은 것이 아니라, 실상은 그리스도께서 나를 붙잡아 주신 것입니다." (빌립보서 3장 12절)
+        사도 바울의 이 고백을 우리말로 풀면 이렇습니다: “내가 그리스도를 붙잡은 것이 아니라, 실상은 그리스도께서 나를 붙잡아 주신 것입니다.”
       </div>
     </article>
 
@@ -868,7 +986,20 @@
       </div>
     </section>
 
-    <!-- STEP 7: CHURCH CONNECT -->
+    <!-- STEP 7: 고백의 근거 -->
+    <article class="step-card">
+      <div class="step-num">말씀 위에 선 고백</div>
+      <h2>이 고백은 어디에서 오는가</h2>
+      <p>
+        위의 기도는 구원을 쟁취하는 주문이 아닙니다. 하나님의 자녀가 되는 것은 혈통으로도, 사람의 결심이나 뜻으로도 되지 않고 <strong>오직 하나님께로부터 나는 것</strong>임을 성경은 분명히 말합니다.
+      </p>
+      <figure class="scripture-box">
+        <blockquote>“영접하는 자 곧 그 이름을 믿는 자들에게는 하나님의 자녀가 되는 권세를 주셨으니 이는 혈통으로나 육정으로나 사람의 뜻으로 나지 아니하고 오직 하나님께로부터 난 자들이니라”</blockquote>
+        <figcaption class="scripture-ref">요한복음 1:12-13 · <span class="ver">개역개정</span></figcaption>
+      </figure>
+    </article>
+
+    <!-- STEP 8: CHURCH CONNECT -->
     <section class="connect-card">
       <h3>문경 행복한교회가 함께 걷겠습니다</h3>
       <p>
@@ -913,6 +1044,9 @@
     <p>대한예수교장로회(고신) 행복한교회 · 담임목사 최성광</p>
     <p style="margin-top:6px; font-size:0.8rem; color:#64748b;">
       <a href="../index.html">교회 공식 홈페이지</a> · <a href="https://www.youtube.com/@happy1ch" target="_blank" rel="noopener">유튜브 채널</a>
+    </p>
+    <p style="margin-top:8px; font-size:0.72rem; color:#64748b;">
+      성경 인용 · 『성경전서 개역개정판』(1998) 대한성서공회
     </p>
   </footer>
 
