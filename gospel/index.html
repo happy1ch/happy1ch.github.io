@@ -28,6 +28,7 @@
     :root {
       --navy:   #0f2347;
       --deep:   #0a1832;
+      --hero-end: #142e57;
       --gold:   #c59b27;
       --gold-light: #f7edd4;
       --teal:   #008f82;
@@ -40,6 +41,7 @@
       --shadow: 0 10px 30px rgba(15, 35, 71, 0.08);
       --font-serif: 'Noto Serif KR', Georgia, serif;
       --font-sans: 'Noto Sans KR', -apple-system, sans-serif;
+      --rail: 42px;
     }
 
     html { scroll-behavior: smooth; }
@@ -54,197 +56,219 @@
       overflow-x: hidden;
     }
 
-    /* ── HEADER & NAV ── */
-    header {
+    /* ── HEADER ── */
+    .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(15, 35, 71, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(197, 155, 39, 0.3);
-      padding: 14px 20px;
+      background: rgba(10, 24, 50, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 9px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #fff;
-    }
-
-    .brand-logo {
+    .site-header .brand {
       font-family: var(--font-serif);
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #fff;
-    }
-
-    .brand-badge {
-      font-size: 0.72rem;
-      background: rgba(197, 155, 39, 0.25);
-      color: #f1cf72;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(197, 155, 39, 0.4);
-      font-weight: 500;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .btn-top {
-      font-size: 0.85rem;
-      color: #e2e8f0;
-      text-decoration: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.2);
-      transition: all 0.2s;
-    }
-    .btn-top:hover {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-    }
-
-    /* ── VERSION SWITCHER BAR ── */
-    .version-bar {
-      background: #152d54;
-      padding: 10px 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.9rem;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      flex-wrap: wrap;
-    }
-
-    .version-label {
-      color: #94a3b8;
-      font-size: 0.82rem;
-    }
-
-    .version-links {
-      display: inline-flex;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 3px;
-      border-radius: 999px;
-      gap: 4px;
-    }
-
-    .version-link {
-      padding: 5px 14px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      color: #cbd5e1;
-      transition: all 0.2s;
+      letter-spacing: 0.01em;
+      color: rgba(255, 255, 255, 0.78);
+      text-decoration: none;
     }
 
-    .version-link.active {
-      background: var(--gold);
-      color: var(--navy);
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    .print-btn {
+      font-family: inherit;
+      font-size: 0.78rem;
+      color: #c6d2e4;
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      padding: 5px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .print-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
     }
 
     /* ── HERO ── */
     .hero {
-      background: linear-gradient(175deg, var(--deep) 0%, var(--navy) 60%, #173767 100%);
-      color: #fff;
-      padding: 70px 24px 80px;
-      text-align: center;
       position: relative;
+      background: linear-gradient(180deg, var(--deep) 0%, var(--navy) 58%, var(--hero-end) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 40px 0 0;
       overflow: hidden;
     }
 
     .hero::before {
       content: '';
       position: absolute;
-      top: -50px;
+      top: -90px;
       left: 50%;
       transform: translateX(-50%);
-      width: 600px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(197, 155, 39, 0.25) 0%, transparent 70%);
+      width: 660px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(197, 155, 39, 0.22) 0%, transparent 68%);
       pointer-events: none;
     }
 
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.9rem;
-      letter-spacing: 0.08em;
-      color: #f1cf72;
-      font-weight: 600;
-      margin-bottom: 16px;
-      text-transform: uppercase;
+    .hero-inner {
+      position: relative;
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
 
     .hero h1 {
       font-family: var(--font-serif);
-      font-size: 2.3rem;
+      font-size: clamp(1.8rem, 4.2vw, 2.9rem);
       font-weight: 900;
-      line-height: 1.35;
-      letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      line-height: 1.38;
+      letter-spacing: -0.035em;
+      margin-bottom: 14px;
       color: #ffffff;
     }
 
     .hero h1 em {
       font-style: normal;
       color: #ffd875;
-      text-shadow: 0 0 20px rgba(197, 155, 39, 0.4);
+      text-shadow: 0 0 22px rgba(197, 155, 39, 0.45);
     }
 
     .hero-sub {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       color: #cbd5e1;
-      max-width: 620px;
-      margin: 0 auto 32px;
-      line-height: 1.8;
+      margin: 0 auto 20px;
+      line-height: 1.85;
       font-weight: 300;
     }
 
-    .hero-badge-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
+    .hero-verse {
+      display: inline-block;
+      margin: 0 auto 24px;
+      padding: 12px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      line-height: 1.9;
+      color: #ffe6a8;
     }
 
-    .hero-pill {
-      font-size: 0.85rem;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 6px 14px;
-      border-radius: 999px;
-      color: #e2e8f0;
+    .hero-verse span {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #a9bcd8;
+    }
+
+    /* 밧줄 이미지 — 진청색 헤더와 이어지고, 아래로 종이색에 스며듦 */
+    .hero-art {
+      position: relative;
+      width: 100%;
+      line-height: 0;
+    }
+
+    .hero-art img {
+      width: 100%;
+      height: min(58vw, 470px);
+      min-height: 250px;
+      object-fit: cover;
+      object-position: center 26%;
+      display: block;
+    }
+
+    .hero-art::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 34%;
+      background: linear-gradient(180deg,
+        var(--hero-end) 0%,
+        rgba(20, 46, 87, 0.72) 32%,
+        rgba(20, 46, 87, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-art::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 30%;
+      background: linear-gradient(0deg,
+        var(--cream) 0%,
+        rgba(251, 249, 245, 0.96) 7%,
+        rgba(251, 249, 245, 0.7) 20%,
+        rgba(251, 249, 245, 0.32) 48%,
+        rgba(251, 249, 245, 0) 100%);
+      pointer-events: none;
     }
 
     /* ── CONTAINER ── */
     .container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 40px 20px 80px;
+      padding: 24px 20px 70px;
+    }
+
+    /* ── TIMELINE FLOW (Step 01~05) ── */
+    .flow {
+      position: relative;
+    }
+
+    .flow::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      top: 26px;
+      bottom: 30px;
+      width: 2px;
+      background: linear-gradient(180deg,
+        rgba(197, 155, 39, 0.15) 0%,
+        rgba(197, 155, 39, 0.85) 8%,
+        rgba(197, 155, 39, 0.45) 60%,
+        rgba(197, 155, 39, 0.12) 100%);
+    }
+
+    .flow > * {
+      margin-left: var(--rail);
+    }
+
+    .flow > .step-card,
+    .flow > .parable-section {
+      position: relative;
+    }
+
+    .flow > .step-card::before,
+    .flow > .parable-section::before {
+      content: '';
+      position: absolute;
+      left: -34px;
+      top: 40px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px var(--cream);
     }
 
     /* ── CARD SECTIONS ── */
     .step-card {
       background: var(--card-bg);
       border-radius: var(--radius);
-      padding: 38px 32px;
-      margin-bottom: 32px;
+      padding: 36px 32px;
+      margin-bottom: 26px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
-      position: relative;
       transition: transform 0.2s ease;
     }
 
@@ -252,38 +276,37 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      color: var(--gold);
+      color: #a8811c;
       letter-spacing: 0.05em;
-      text-transform: uppercase;
       margin-bottom: 12px;
     }
 
     .step-num::before {
       content: '';
       display: inline-block;
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--gold);
     }
 
     .step-card h2 {
       font-family: var(--font-serif);
-      font-size: 1.6rem;
+      font-size: 1.52rem;
       font-weight: 700;
       color: var(--navy);
-      line-height: 1.4;
-      margin-bottom: 18px;
+      line-height: 1.42;
+      margin-bottom: 16px;
       letter-spacing: -0.02em;
     }
 
     .step-card p {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: #374151;
-      margin-bottom: 16px;
-      line-height: 1.9;
+      margin-bottom: 15px;
+      line-height: 1.92;
     }
 
     .step-card p:last-child {
@@ -315,9 +338,16 @@
       padding: 20px 22px 16px;
       margin: 22px 0;
       font-family: var(--font-serif);
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       line-height: 2;
       color: #2a3442;
+    }
+
+    /* 인용 카드 배경 교차 — 읽는 리듬을 위해 짝수 박스는 옅은 청색 */
+    figure.scripture-box:nth-of-type(even) {
+      background: #f4f7fc;
+      border-color: #dbe4f1;
+      border-left-color: #4a6795;
     }
 
     .scripture-box blockquote {
@@ -326,8 +356,8 @@
 
     .scripture-box.compact {
       padding: 14px 16px 12px;
-      margin: 16px 0 0;
-      font-size: 0.97rem;
+      margin: 14px 0 0;
+      font-size: 0.96rem;
       line-height: 1.85;
     }
 
@@ -335,7 +365,7 @@
       display: block;
       margin-top: 10px;
       font-family: var(--font-sans);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--navy);
       text-align: right;
@@ -347,49 +377,30 @@
       font-weight: 700;
     }
 
-    .hero-verse {
-      display: inline-block;
-      margin: 28px auto 0;
-      padding: 14px 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-      font-family: var(--font-serif);
-      font-size: 1.02rem;
-      line-height: 1.9;
-      color: #ffe6a8;
-    }
-
-    .hero-verse span {
-      display: block;
-      margin-top: 8px;
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: #a9bcd8;
-    }
-
     /* ── INTERACTIVE PARABLE TABS ── */
     .parable-section {
       background: #ffffff;
-      border: 2px solid var(--gold);
+      border: 2px solid #e8d9b4;
       border-radius: var(--radius);
-      padding: 36px 30px;
-      margin-bottom: 36px;
-      box-shadow: 0 15px 35px rgba(197, 155, 39, 0.12);
+      padding: 34px 30px;
+      margin-bottom: 26px;
+      box-shadow: 0 14px 32px rgba(197, 155, 39, 0.1);
     }
 
     .parable-header {
       text-align: center;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .parable-header h2 {
       font-family: var(--font-serif);
-      font-size: 1.65rem;
+      font-size: 1.5rem;
       color: var(--navy);
       margin-bottom: 8px;
+      line-height: 1.45;
     }
+
+    .parable-header .step-num { margin-bottom: 10px; }
 
     .parable-tabs {
       display: flex;
@@ -397,17 +408,17 @@
       background: #f1f5f9;
       padding: 6px;
       border-radius: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .parable-tab-btn {
       flex: 1;
-      padding: 12px 8px;
+      padding: 11px 8px;
       border: none;
       background: transparent;
       border-radius: 8px;
       font-family: var(--font-sans);
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -435,10 +446,10 @@
     }
 
     .parable-story {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       line-height: 1.95;
       color: #1f2937;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .parable-insight {
@@ -449,6 +460,7 @@
       font-size: 0.95rem;
       color: #553c07;
       font-weight: 500;
+      line-height: 1.85;
     }
 
     /* ── PRAYER BOX ── */
@@ -456,26 +468,27 @@
       background: linear-gradient(160deg, #0f2347 0%, #163666 100%);
       color: #fff;
       border-radius: var(--radius);
-      padding: 44px 34px;
-      margin-bottom: 36px;
+      padding: 42px 34px;
+      margin-bottom: 26px;
       box-shadow: 0 20px 40px rgba(15, 35, 71, 0.25);
       position: relative;
     }
 
     .prayer-card h2 {
       font-family: var(--font-serif);
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       color: #ffd875;
       margin-bottom: 14px;
       text-align: center;
+      line-height: 1.45;
     }
 
     .prayer-intro {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: #cbd5e1;
       text-align: center;
-      margin-bottom: 26px;
-      line-height: 1.7;
+      margin-bottom: 24px;
+      line-height: 1.75;
     }
 
     .prayer-body {
@@ -484,11 +497,11 @@
       border-radius: 14px;
       padding: 26px 22px;
       font-family: var(--font-serif);
-      font-size: 1.08rem;
-      line-height: 2.1;
+      font-size: 1.04rem;
+      line-height: 2.05;
       color: #f8fafc;
       letter-spacing: -0.01em;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .prayer-body p {
@@ -500,15 +513,59 @@
 
     .prayer-footer {
       text-align: center;
-      font-size: 0.92rem;
-      color: #94a3b8;
+      font-size: 0.9rem;
+      color: #a7b6cc;
+      line-height: 1.8;
+    }
+
+    /* ── 말씀 위에 선 고백 (교리 표현은 이 지점에서) ── */
+    .creed-note {
+      margin-top: 22px;
+      padding: 20px 22px;
+      background: #f5f8fd;
+      border: 1px solid #e0e8f4;
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .creed-lead {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #54709a;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px !important;
+    }
+
+    .creed-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .creed-chip {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #ffffff;
+      border: 1px solid #cfdcee;
+      border-radius: 999px;
+      padding: 5px 13px;
+    }
+
+    .creed-text {
+      font-size: 0.93rem !important;
+      color: #4a5b74 !important;
+      line-height: 1.85 !important;
+      margin-bottom: 0 !important;
     }
 
     /* ── CHURCH CONNECT ── */
     .connect-card {
       background: #ffffff;
       border-radius: var(--radius);
-      padding: 36px 30px;
+      padding: 36px 28px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
       text-align: center;
@@ -516,20 +573,30 @@
 
     .connect-card h3 {
       font-family: var(--font-serif);
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: var(--navy);
       margin-bottom: 10px;
+      line-height: 1.45;
     }
 
-    .connect-card p {
-      font-size: 1rem;
-      color: var(--muted);
+    .connect-card > p {
+      font-size: 0.98rem;
+      color: #62708a;
       margin-bottom: 24px;
+      line-height: 1.85;
     }
 
-    .contact-buttons {
+    .contact-primary {
       display: flex;
-      gap: 12px;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 400px;
+      margin: 0 auto 14px;
+    }
+
+    .contact-secondary {
+      display: flex;
+      gap: 8px;
       justify-content: center;
       flex-wrap: wrap;
       margin-bottom: 26px;
@@ -538,52 +605,50 @@
     .btn-contact {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 13px 24px;
+      padding: 14px 22px;
       border-radius: 999px;
+      font-family: inherit;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.98rem;
       text-decoration: none;
+      border: none;
+      cursor: pointer;
       transition: all 0.2s;
     }
 
-    .btn-call {
+    .btn-sms {
       background: var(--navy);
       color: #fff;
-    }
-    .btn-call:hover {
-      background: #173767;
-      transform: translateY(-2px);
-    }
-
-    .btn-sms {
-      background: var(--gold);
-      color: var(--navy);
+      box-shadow: 0 8px 18px rgba(15, 35, 71, 0.22);
     }
     .btn-sms:hover {
-      background: #dfb236;
+      background: #173767;
       transform: translateY(-2px);
     }
 
     .btn-share {
       background: #fee500;
       color: #191919;
-      border: none;
-      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(197, 155, 39, 0.24);
     }
     .btn-share:hover {
       background: #fada0a;
       transform: translateY(-2px);
     }
 
-    .btn-print {
-      background: #f1f5f9;
-      color: #334155;
-      border: 1px solid #cbd5e1;
-      cursor: pointer;
+    .btn-ghost {
+      background: #f8fafc;
+      color: #4b5a71;
+      border: 1px solid #dfe6ef;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 16px;
     }
-    .btn-print:hover {
-      background: #e2e8f0;
+    .btn-ghost:hover {
+      background: #eef2f8;
+      color: var(--navy);
     }
 
     .info-list {
@@ -592,11 +657,22 @@
       color: #4b5563;
       border-top: 1px solid #f1f5f9;
       padding-top: 20px;
-      margin-top: 10px;
-      line-height: 1.9;
+      margin-top: 4px;
+      line-height: 1.95;
+      text-align: left;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    /* ── TOAST NOTIFICATION ── */
+    .info-list strong { color: var(--navy); }
+
+    /* QR — 화면에서는 숨기고 인쇄에서만 */
+    .qr-section {
+      display: none;
+    }
+
+    /* ── TOAST ── */
     #toast {
       position: fixed;
       bottom: 30px;
@@ -623,7 +699,7 @@
       background: var(--deep);
       color: #94a3b8;
       text-align: center;
-      padding: 30px 20px;
+      padding: 30px 20px 34px;
       font-size: 0.85rem;
       border-top: 1px solid rgba(255,255,255,0.08);
     }
@@ -632,96 +708,147 @@
       color: #cbd5e1;
       text-decoration: none;
     }
+    footer a:hover { color: #fff; }
 
-    /* ── PRINT STYLES (A4 및 카드 전도지 최적화) ── */
+    .footer-church {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      letter-spacing: 0.01em;
+    }
+
+    .footer-links {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #7c8ba1;
+    }
+
+    .footer-links a { white-space: nowrap; }
+
+    .footer-verse {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    /* ── PRINT (A4 · 종이 전도지) ── */
     @media print {
-      header, footer, .contact-buttons, .parable-tabs, .btn-top, #toast {
+      .site-header,
+      footer,
+      .contact-primary,
+      .contact-secondary,
+      .parable-tabs,
+      #toast,
+      .hero::before,
+      .hero-art::before,
+      .hero-art::after {
         display: none !important;
       }
+
       body {
         background: #fff;
-        color: #000;
-        font-size: 12pt;
+        color: #111;
+        font-size: 11pt;
+        line-height: 1.7;
       }
-      .container {
-        padding: 0;
-        max-width: 100%;
-      }
-      .step-card, .parable-section, .prayer-card, .connect-card {
-        box-shadow: none;
-        border: 1px solid #ccc;
-        page-break-inside: avoid;
-        margin-bottom: 20px;
-        padding: 20px;
-      }
+
       .hero {
         background: none;
         color: #000;
-        padding: 20px 0;
+        padding: 0 0 8px;
       }
-      .hero h1, .hero h1 em {
-        color: #000;
-        text-shadow: none;
-      }
-      .hero-sub {
-        color: #555;
-      }
+      .hero-inner { padding: 0; max-width: 100%; }
+      .hero h1 { color: #000; font-size: 22pt; margin-bottom: 8px; }
+      .hero h1 em { color: #000; text-shadow: none; }
+      .hero-sub { color: #333; margin-bottom: 10px; }
       .hero-verse {
         color: #000;
         border-color: #ccc;
+        margin-bottom: 10px;
+        font-size: 10.5pt;
       }
-      .hero-verse span {
-        color: #555;
-      }
-      .scripture-box {
-        background: #fff;
-        page-break-inside: avoid;
-      }
-      .prayer-card {
-        background: #f9f9f9;
-        color: #000;
-      }
-      .prayer-card h2 {
-        color: #000;
-      }
-      .prayer-body {
-        background: #fff;
-        color: #000;
+      .hero-verse span { color: #555; }
+
+      .hero-art img { height: 52mm; min-height: 0; object-position: center 24%; }
+
+      .container { padding: 8px 0 0; max-width: 100%; }
+
+      .flow::before { display: none; }
+      .flow > * { margin-left: 0 !important; }
+      .step-card::before,
+      .parable-section::before { display: none; }
+
+      .step-card,
+      .parable-section,
+      .prayer-card,
+      .connect-card {
+        box-shadow: none;
         border: 1px solid #ccc;
+        border-radius: 8px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        margin-bottom: 12px;
+        padding: 16px 18px;
       }
+
+      .step-card h2 { font-size: 14pt; margin-bottom: 8px; }
+      .step-num { font-size: 8pt; }
+
+      .scripture-box {
+        background: #fff !important;
+        border-color: #bbb;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        padding: 10px 14px;
+        margin: 10px 0 0;
+        font-size: 10pt;
+      }
+      .scripture-box.compact { margin-top: 8px; }
+
+      .highlight-box { background: #f4f4f4; border-left-color: #666; }
+
+      .prayer-card { background: #f7f7f7; color: #000; }
+      .prayer-card h2 { color: #000; }
+      .prayer-intro { color: #444 !important; }
+      .prayer-body { background: #fff; color: #000; border: 1px solid #ccc; }
+      .prayer-footer { color: #444; }
+      .parable-header p { color: #444 !important; }
+
+      .creed-note { background: #fafafa; border-color: #ddd; }
+      .creed-chip { border-color: #bbb; }
+
       .parable-content {
         display: block !important;
-        margin-bottom: 15px;
+        margin-bottom: 12px;
         border-bottom: 1px dashed #ccc;
-        padding-bottom: 10px;
+        padding-bottom: 8px;
+      }
+
+      /* 인쇄에서는 QR이 유일한 연결 통로 */
+      .qr-section {
+        display: inline-flex !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        background: #fff;
+        border: 1px dashed #999;
+        border-radius: 10px;
+        padding: 12px;
+        margin-top: 16px;
+      }
+      .qr-img {
+        width: 40mm;
+        height: 40mm;
+        display: block;
+        background: #fff;
+      }
+      .qr-caption {
+        font-size: 8.5pt;
+        color: #444;
+        margin: 0;
       }
     }
 
-    .art-banner {
-      max-width: 640px;
-      margin: -40px auto 40px;
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 20px 45px rgba(15, 35, 71, 0.25);
-      border: 3px solid #fff;
-      background: #000;
-    }
-    .art-img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .qr-section {
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 14px;
-      padding: 20px;
-      margin-top: 24px;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
     .qr-img {
       width: 140px;
       height: 140px;
@@ -732,17 +859,62 @@
       border: 1px solid #e2e8f0;
     }
     .qr-caption {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       margin: 0 !important;
+      line-height: 1.7;
     }
 
-    @media (max-width: 600px) {
-      .hero h1 { font-size: 1.85rem; }
-      .step-card { padding: 28px 20px; }
-      .prayer-card { padding: 32px 20px; }
+    @media (max-width: 620px) {
+      :root { --rail: 24px; }
+
+      .hero { padding-top: 30px; }
+      .hero h1 { font-size: 1.72rem; }
+      .hero-sub { font-size: 0.97rem; }
+      .hero-verse { font-size: 0.92rem; padding: 10px 14px; }
+
+      .container { padding: 20px 16px 60px; }
+
+      .flow::before { left: 7px; top: 20px; bottom: 24px; }
+      .flow > .step-card::before,
+      .flow > .parable-section::before {
+        left: -23px;
+        top: 34px;
+        width: 12px;
+        height: 12px;
+        box-shadow: 0 0 0 3px var(--cream);
+      }
+
+      .step-card { padding: 26px 20px; }
+      .step-card h2 { font-size: 1.34rem; }
+      .step-card p { font-size: 0.99rem; }
+      .scripture-box { padding: 16px 16px 12px; font-size: 0.97rem; }
       .parable-section { padding: 26px 18px; }
-      .parable-tab-btn { font-size: 0.85rem; padding: 10px 4px; }
+      .parable-header h2 { font-size: 1.32rem; }
+      .parable-tabs {
+        flex-direction: column;
+        gap: 8px;
+        background: transparent;
+        padding: 0;
+      }
+      .parable-tab-btn {
+        flex: none;
+        text-align: left;
+        padding: 12px 16px;
+        font-size: 0.92rem;
+        background: #f4f6fa;
+        border: 1px solid #e4e9f2;
+      }
+      .parable-tab-btn.active {
+        background: var(--navy);
+        border-color: var(--navy);
+      }
+      .info-list { font-size: 0.97rem; line-height: 1.9; }
+      .prayer-card { padding: 30px 18px; }
+      .prayer-card h2 { font-size: 1.35rem; }
+      .prayer-body { padding: 22px 16px; font-size: 0.99rem; }
+      .connect-card { padding: 28px 18px; }
+      .btn-contact { font-size: 0.94rem; padding: 13px 18px; }
     }
   </style>
 </head>
@@ -750,213 +922,199 @@
 <body>
 
   <!-- HEADER -->
-  <header>
-    <a href="../index.html" class="brand">
-      <span class="brand-logo">행복한교회</span>
-      <span class="brand-badge">길거리·일상 복음 전도지</span>
-    </a>
-    <div class="header-actions">
-      <a href="../index.html" class="btn-top">교회 홈</a>
-      <button type="button" class="btn-top" onclick="window.print()">인쇄/PDF</button>
-    </div>
+  <header class="site-header">
+    <a href="../index.html" class="brand">행복한교회</a>
+    <button type="button" class="print-btn" onclick="window.print()">인쇄 / PDF</button>
   </header>
-
-  <!-- VERSION SWITCHER -->
-  <nav class="version-bar" aria-label="전도지 버전 선택">
-    <span class="version-label">전도지 버전:</span>
-    <div class="version-links">
-      <a href="index.html" class="version-link active">🌱 길거리·일상 전도용 (구원의 밧줄)</a>
-      <a href="newcomer.html" class="version-link">🏛️ 새가족·교회 방문자용 (심층 복음)</a>
-    </div>
-  </nav>
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-eyebrow">대한예수교장로회(고신) 행복한교회</div>
-    <h1>당신에게 던져진 <em>구원의 밧줄</em></h1>
-    <p class="hero-sub">
-      지친 하루의 끝, 마음의 무게를 견디고 계신 당신에게<br>
-      조용하지만 가장 분명한 생명의 소식을 전합니다.
-    </p>
-    <div class="hero-badge-row">
-      <span class="hero-pill">📖 개혁주의 구원관</span>
-      <span class="hero-pill">⚓ 하나님의 주권적 은혜</span>
-      <span class="hero-pill">🕊️ 성령의 효력 있는 부르심</span>
+    <div class="hero-inner">
+      <h1>당신에게 던져진 <em>구원의&nbsp;밧줄</em></h1>
+      <p class="hero-sub">
+        지친 하루의 끝, 마음의 무게를 견디고 계신 당신에게<br>
+        조용하지만 가장 분명한 생명의 소식을 전합니다.
+      </p>
+      <div class="hero-verse">
+        “수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라”
+        <span>마태복음 11:28 · 개역개정</span>
+      </div>
     </div>
-    <div class="hero-verse">
-      “수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라”
-      <span>마태복음 11:28 · 개역개정</span>
-    </div>
+
+    <figure class="hero-art">
+      <img src="../images/gospel-lifeline.jpg" alt="폭풍우가 몰아치는 바다 위로 구원의 밧줄이 내려오는 그림" />
+    </figure>
   </section>
 
-  <!-- MAIN CONTENT CONTAINER -->
+  <!-- MAIN CONTENT -->
   <main class="container">
 
-    <!-- HERO ARTWORK -->
-    <div class="art-banner">
-      <img src="../images/gospel-lifeline.jpg" alt="당신에게 던져진 구원의 밧줄" class="art-img" />
-    </div>
+    <div class="flow">
 
-    <!-- STEP 1: 지금 당신의 마음에 일어나는 일 -->
-    <article class="step-card">
-      <div class="step-num">Step 01 · 은혜의 시작</div>
-      <h2>지금 당신의 마음에 일어나는 일</h2>
-      <p>
-        이 글을 읽으시면서 마음 한구석이 뭉클하거나, <strong>"나도 예수님을 알고 싶다, 참된 평안을 얻고 싶다"</strong>는 생각이 스쳐 지나가시나요?
-      </p>
-      <p>
-        그것은 우연이 아니며, 당신이 문득 감상에 젖어 결심한 것도 아닙니다. 
-        온 세상을 지으신 하나님께서 바로 지금, 당신의 영혼에 찾아오셔서 마음의 문을 조용히 두드리고 계신다는 가장 확실한 증거입니다.
-      </p>
-      <div class="highlight-box gold">
-        "내가 믿어주려고 결심한 것이 아니라, 하나님께서 먼저 내 굳었던 마음에 빛을 비추어 주셨기에 비로소 그분을 바라보게 되는 것입니다."
-      </div>
-      <figure class="scripture-box">
-        <blockquote>“나를 보내신 아버지께서 이끌지 아니하시면 아무도 내게 올 수 없으니 오는 그를 내가 마지막 날에 다시 살리리라”</blockquote>
-        <figcaption class="scripture-ref">요한복음 6:44 · <span class="ver">개역개정</span></figcaption>
-      </figure>
-    </article>
-
-    <!-- STEP 2: 우리의 진짜 상태 : 영적 파산 -->
-    <article class="step-card">
-      <div class="step-num">Step 02 · 율법의 거울</div>
-      <h2>스스로를 구원할 수 없는 우리의 모습</h2>
-      <p>
-        우리는 모두 내 힘과 도덕성, 성실함으로 인생을 바르게 살아보려 애씁니다. 
-        그러나 문득 홀로 남겨질 때 찾아오는 깊은 공허함, 마음속 은밀한 죄책감, 그리고 죽음과 실패의 두려움을 내 힘으로는 결코 해결할 수 없습니다.
-      </p>
-      <p>
-        성경은 이것을 <strong>'영적 파산'</strong>이라고 부릅니다. 
-        마치 거센 파도가 몰아치는 깊은 바다에 빠져, 스스로는 아무리 허우적대도 헤엄쳐 나올 힘이 전혀 없는 사람과 같습니다. 
-        우리는 스스로 문을 열고 걸어 나올 수 없는 자들이었습니다.
-      </p>
-      <p>
-        성경은 이 상태를 한 치도 숨기지 않고 이렇게 밝힙니다.
-      </p>
-      <figure class="scripture-box compact">
-        <blockquote>“내가 주께만 범죄하여 주의 목전에 악을 행하였사오니 주께서 말씀하실 때에 의로우시다 하고 주께서 심판하실 때에 순전하시다 하리이다”</blockquote>
-        <figcaption class="scripture-ref">시편 51:4 · <span class="ver">개역개정</span></figcaption>
-      </figure>
-      <figure class="scripture-box compact">
-        <blockquote>“모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니”</blockquote>
-        <figcaption class="scripture-ref">로마서 3:23 · <span class="ver">개역개정</span></figcaption>
-      </figure>
-      <figure class="scripture-box compact">
-        <blockquote>“죄의 삯은 사망이요 하나님의 은사는 그리스도 예수 우리 주 안에 있는 영생이니라”</blockquote>
-        <figcaption class="scripture-ref">로마서 6:23 · <span class="ver">개역개정</span></figcaption>
-      </figure>
-    </article>
-
-    <!-- STEP 3: 값없는 구원 : 십자가의 은혜 -->
-    <article class="step-card">
-      <div class="step-num">Step 03 · 값없는 복음</div>
-      <h2>하나님이 거저 주신 유일한 해결책, 십자가</h2>
-      <p>
-        하나님은 우리에게 <em>"네가 착한 사람이 되면 구원해 주겠다"</em>거나 <em>"네가 자격을 갖추어 오라"</em>고 조건을 달지 않으셨습니다.
-      </p>
-      <p>
-        파산한 우리를 위해, 하나님은 하나뿐인 아들 예수 그리스도를 이 땅에 보내셨습니다. 
-        예수님께서 십자가에서 흘리신 보혈로 우리가 감당할 수 없던 모든 죄의 빚을 100% 대신 갚아 주셨습니다. 
-        구원은 우리가 사거나 만드는 것이 아니라, 하나님께서 값없이 거저 건네주시는 선물입니다.
-      </p>
-      <figure class="scripture-box">
-        <blockquote>“하나님이 죄를 알지도 못하신 이를 우리를 대신하여 죄로 삼으신 것은 우리로 하여금 그 안에서 하나님의 의가 되게 하려 하심이라”</blockquote>
-        <figcaption class="scripture-ref">고린도후서 5:21 · <span class="ver">개역개정</span></figcaption>
-      </figure>
-      <figure class="scripture-box">
-        <blockquote>“너희는 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니 이것은 너희에게서 난 것이 아니요 하나님의 선물이라 행위에서 난 것이 아니니 이는 누구든지 자랑하지 못하게 함이라”</blockquote>
-        <figcaption class="scripture-ref">에베소서 2:8-9 · <span class="ver">개역개정</span></figcaption>
-      </figure>
-    </article>
-
-    <!-- STEP 4: INTERACTIVE PARABLE TABS -->
-    <section class="parable-section">
-      <div class="parable-header">
-        <div class="step-num">Step 04 · 깊은 이해</div>
-        <h2>마치 ~처럼 : 복음의 3대 비유</h2>
-        <p style="color:var(--muted); font-size:0.95rem;">세 가지 비유를 탭하여 읽어보세요.</p>
-      </div>
-
-      <div class="parable-tabs">
-        <button type="button" class="parable-tab-btn active" onclick="switchParable(0)">⚓ 던져진 밧줄</button>
-        <button type="button" class="parable-tab-btn" onclick="switchParable(1)">💓 멈춘 심장</button>
-        <button type="button" class="parable-tab-btn" onclick="switchParable(2)">🗝️ 녹아내리는 빗장</button>
-      </div>
-
-      <!-- TAB 1: 밧줄 -->
-      <div class="parable-content active" id="parable-0">
-        <p class="parable-story">
-          거센 풍랑 속에 빠져 온몸이 마비되어 가던 사람이 있었습니다. 
-          그때 저 배 위에서 굵은 구명 밧줄이 머리 위로 떨어졌습니다. 
-          차갑게 굳어 있던 그의 손가락에 기적처럼 피가 돌며 그 밧줄을 필사적으로 꽉 붙잡았습니다.
+      <!-- STEP 01 -->
+      <article class="step-card">
+        <div class="step-num">STEP 01 · 은혜의 시작</div>
+        <h2>지금 당신의 마음에 일어나는 일</h2>
+        <p>
+          반복되는 하루 속에서, 문득 <strong>“이렇게 열심히 사는데 왜 마음은 여전히 허전할까”</strong> 싶은 공허함이 찾아올 때가 있습니다.
+          그 빈자리를 무엇으로도 채울 수 없어 조용히 한숨을 쉬셨다면, 이 글은 바로 그 마음에 닿고 싶어 쓰였습니다.
         </p>
-        <div class="parable-insight">
-          💡 <strong>복음의 진실:</strong> 나를 살린 것은 내 손아귀의 힘(믿음의 공로)이 아니라, 위에서 던져진 밧줄(예수 그리스도의 십자가)입니다. 
-          그리고 마비되었던 손에 힘을 불어넣어 그 밧줄을 쥐게 하신 분은 바로 성령 하나님이십니다.
-        </div>
-        <figure class="scripture-box compact">
-          <blockquote>“아버지께서 내게 주시는 자는 다 내게로 올 것이요 내게 오는 자는 내가 결코 내쫓지 아니하리라”</blockquote>
-          <figcaption class="scripture-ref">요한복음 6:37 · <span class="ver">개역개정</span></figcaption>
-        </figure>
-      </div>
-
-      <!-- TAB 2: 제세동기 -->
-      <div class="parable-content" id="parable-1">
-        <p class="parable-story">
-          심장이 멎어 응급실로 실려 온 환자가 있습니다. 
-          의사가 제세동기로 강한 전기 충격을 가하자, 멈췄던 심장이 다시 쿵쾅쿵쾅 뛰기 시작하며 환자가 눈을 뜨고 숨을 쉽니다. 
-          그는 눈앞의 의사를 보며 "살려주셔서 감사합니다"라고 부르짖습니다.
+        <p>
+          지금 이 글을 읽으면서 ‘참된 평안을 얻고 싶다’는 생각이 스치셨다면, 그것은 우연이 아닙니다.
+          온 세상을 지으신 하나님께서 지금, 지친 당신의 영혼을 조용히 두드리고 계시는 손길입니다.
         </p>
-        <div class="parable-insight">
-          💡 <strong>복음의 진실:</strong> 영적으로 죽어 있던 우리가 스스로 하나님을 찾아갈 수는 없습니다. 
-          성령께서 먼저 내 죽은 영혼에 생명의 호흡을 불어넣으셨기에, 비로소 내 마음에 "예수님이 필요하다"는 갈망이 살아 움직이는 것입니다.
+        <div class="highlight-box gold">
+          "내가 믿어주려고 결심한 것이 아니라, 하나님께서 먼저 내 굳었던 마음에 빛을 비추어 주셨기에 비로소 그분을 바라보게 되는 것입니다."
         </div>
-        <figure class="scripture-box compact">
-          <blockquote>“그는 허물과 죄로 죽었던 너희를 살리셨도다”</blockquote>
-          <figcaption class="scripture-ref">에베소서 2:1 · <span class="ver">개역개정</span></figcaption>
+        <figure class="scripture-box">
+          <blockquote>“나를 보내신 아버지께서 이끌지 아니하시면 아무도 내게 올 수 없으니 오는 그를 내가 마지막 날에 다시 살리리라”</blockquote>
+          <figcaption class="scripture-ref">요한복음 6:44 · <span class="ver">개역개정</span></figcaption>
         </figure>
-      </div>
+      </article>
 
-      <!-- TAB 3: 녹슨 빗장 -->
-      <div class="parable-content" id="parable-2">
-        <p class="parable-story">
-          수십 년간 사람의 발길이 끊겨 녹슬고 얼어붙은 철문이 있었습니다. 
-          안에서도 밖에서도 인간의 힘으로는 그 육중한 쇠빗장을 열 수 없었습니다. 
-          그런데 바깥에서 주인의 따스한 음성이 들려오고 햇살 같은 빛이 문틈으로 스며들자, 얼어붙었던 쇠빗장이 안쪽에서 스르르 녹아내리며 문이 활짝 열렸습니다.
+      <!-- STEP 02 -->
+      <article class="step-card">
+        <div class="step-num">STEP 02 · 율법의 거울</div>
+        <h2>스스로를 구원할 수 없는 우리의 모습</h2>
+        <p>
+          우리는 저마다 성실함과 도덕으로 삶을 바르게 세워 보려 애씁니다.
+          그러나 홀로 남겨질 때 찾아오는 공허함, 마음 깊은 곳의 죄책감, 죽음과 실패에 대한 두려움은 내 힘으로는 풀 수 없습니다.
         </p>
-        <div class="parable-insight">
-          💡 <strong>복음의 진실:</strong> 영접은 내가 억지로 결심해서 쇠문을 연 것이 아닙니다. 
-          주님의 복음과 성령의 따뜻한 은혜가 내 고집스러운 마음에 닿아, '그분을 맞이하고 싶다'는 소원을 일으켜 주셨기에 문이 열린 것입니다.
-        </div>
+        <p>
+          성경은 이 상태를 스스로는 헤어나올 수 없는 <strong>‘영적 무기력’, 곧 ‘영적 파산’</strong>이라고 말합니다.
+          거센 파도에 빠진 사람이 허우적거릴수록 더 깊이 가라앉듯, 우리는 스스로 문을 열고 걸어 나올 수 없는 자들이었습니다.
+        </p>
+        <p>
+          그 뿌리는 분명합니다. 우리를 지으신 거룩하신 하나님을 떠나 내 뜻대로 살아온 것, 그것이 죄이며, 죄에는 하나님의 공의로운 심판이 따릅니다.
+          성경은 이 상태를 한 치도 숨기지 않고 이렇게 밝힙니다.
+        </p>
         <figure class="scripture-box compact">
-          <blockquote>“또 새 영을 너희 속에 두고 새 마음을 너희에게 주되 너희 육신에서 굳은 마음을 제거하고 부드러운 마음을 줄 것이며”</blockquote>
-          <figcaption class="scripture-ref">에스겔 36:26 · <span class="ver">개역개정</span></figcaption>
+          <blockquote>“내가 주께만 범죄하여 주의 목전에 악을 행하였사오니 주께서 말씀하실 때에 의로우시다 하고 주께서 심판하실 때에 순전하시다 하리이다”</blockquote>
+          <figcaption class="scripture-ref">시편 51:4 · <span class="ver">개역개정</span></figcaption>
         </figure>
-      </div>
-    </section>
+        <figure class="scripture-box compact">
+          <blockquote>“모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니”</blockquote>
+          <figcaption class="scripture-ref">로마서 3:23 · <span class="ver">개역개정</span></figcaption>
+        </figure>
+        <figure class="scripture-box compact">
+          <blockquote>“죄의 삯은 사망이요 하나님의 은사는 그리스도 예수 우리 주 안에 있는 영생이니라”</blockquote>
+          <figcaption class="scripture-ref">로마서 6:23 · <span class="ver">개역개정</span></figcaption>
+        </figure>
+      </article>
 
-    <!-- STEP 5: 영접이란 무엇인가 -->
-    <article class="step-card">
-      <div class="step-num">Step 05 · 참된 영접</div>
-      <h2>영접이란 무엇인가 : 붙잡힘의 신비</h2>
-      <p>
-        세상의 어떤 전도지는 "지금 당신이 영접 기도 한 번 따라 하시면 구원을 얻습니다"라며 마치 구원이 나의 결심에 달린 것처럼 말합니다. 
-        하지만 개혁주의 복음은 그렇게 값싸지 않습니다.
-      </p>
-      <p>
-        예수님을 영접한다는 것은 <strong>'내가 하나님을 믿어주는 선행'이 아닙니다.</strong><br>
-        나의 의와 고집을 완전히 내려놓고, 나를 위해 던져진 유일한 구원의 밧줄이신 예수 그리스도를 온 힘을 다해 붙잡으며 나를 내던지는 거룩한 항복입니다.
-      </p>
-      <figure class="scripture-box">
-        <blockquote>“내가 이미 얻었다 함도 아니요 온전히 이루었다 함도 아니라 오직 내가 그리스도 예수께 잡힌 바 된 그것을 잡으려고 달려가노라”</blockquote>
-        <figcaption class="scripture-ref">빌립보서 3:12 · <span class="ver">개역개정</span></figcaption>
-      </figure>
-      <div class="highlight-box gold">
-        사도 바울의 이 고백을 우리말로 풀면 이렇습니다: “내가 그리스도를 붙잡은 것이 아니라, 실상은 그리스도께서 나를 붙잡아 주신 것입니다.”
-      </div>
-    </article>
+      <!-- STEP 03 -->
+      <article class="step-card">
+        <div class="step-num">STEP 03 · 값없는 복음</div>
+        <h2>하나님이 거저 주신 유일한 해결책, 십자가</h2>
+        <p>
+          하나님은 우리에게 <em>“네가 착한 사람이 되면 구원해 주겠다”</em>거나 <em>“네가 자격을 갖추어 오라”</em>고 조건을 달지 않으셨습니다.
+        </p>
+        <p>
+          파산한 우리를 위해, 하나님은 하나뿐인 아들 예수 그리스도를 이 땅에 보내셨습니다.
+          예수님께서 십자가에서 흘리신 피로 우리가 감당할 수 없던 모든 죄의 빚을 대신 갚아 주셨고,
+          사흘 만에 죽음에서 다시 살아나심으로 그 구원이 참되심을 확증하셨습니다.
+          구원은 우리가 사거나 만드는 것이 아니라, 하나님께서 거저 건네주시는 선물입니다.
+        </p>
+        <figure class="scripture-box">
+          <blockquote>“하나님이 죄를 알지도 못하신 이를 우리를 대신하여 죄로 삼으신 것은 우리로 하여금 그 안에서 하나님의 의가 되게 하려 하심이라”</blockquote>
+          <figcaption class="scripture-ref">고린도후서 5:21 · <span class="ver">개역개정</span></figcaption>
+        </figure>
+        <figure class="scripture-box">
+          <blockquote>“너희는 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니 이것은 너희에게서 난 것이 아니요 하나님의 선물이라 행위에서 난 것이 아니니 이는 누구든지 자랑하지 못하게 함이라”</blockquote>
+          <figcaption class="scripture-ref">에베소서 2:8-9 · <span class="ver">개역개정</span></figcaption>
+        </figure>
+      </article>
 
-    <!-- STEP 6: PRAYER -->
+      <!-- STEP 04 -->
+      <section class="parable-section">
+        <div class="parable-header">
+          <div class="step-num">STEP 04 · 깊은 이해</div>
+          <h2>마치 ~처럼 : 복음의 3대 비유</h2>
+          <p style="color:var(--muted); font-size:0.94rem;">세 가지 비유를 눌러 읽어 보세요.</p>
+        </div>
+
+        <div class="parable-tabs">
+          <button type="button" class="parable-tab-btn active" onclick="switchParable(0)">⚓ 던져진 밧줄</button>
+          <button type="button" class="parable-tab-btn" onclick="switchParable(1)">💓 멈춘 심장</button>
+          <button type="button" class="parable-tab-btn" onclick="switchParable(2)">🗝️ 녹아내리는 빗장</button>
+        </div>
+
+        <!-- TAB 1: 밧줄 -->
+        <div class="parable-content active" id="parable-0">
+          <p class="parable-story">
+            거센 풍랑 속에 빠져 온몸이 마비되어 가던 사람이 있었습니다.
+            그때 저 배 위에서 굵은 구명 밧줄이 머리 위로 떨어졌습니다.
+            차갑게 굳어 있던 그의 손가락에 기적처럼 피가 돌며 그 밧줄을 필사적으로 꽉 붙잡았습니다.
+          </p>
+          <div class="parable-insight">
+            💡 <strong>복음의 진실:</strong> 나를 살린 것은 내 손아귀의 힘(믿음의 공로)이 아니라, 위에서 던져진 밧줄(예수 그리스도의 십자가)입니다.
+            그리고 마비되었던 손에 힘을 불어넣어 그 밧줄을 쥐게 하신 분은 바로 성령 하나님이십니다.
+          </div>
+          <figure class="scripture-box compact">
+            <blockquote>“아버지께서 내게 주시는 자는 다 내게로 올 것이요 내게 오는 자는 내가 결코 내쫓지 아니하리라”</blockquote>
+            <figcaption class="scripture-ref">요한복음 6:37 · <span class="ver">개역개정</span></figcaption>
+          </figure>
+        </div>
+
+        <!-- TAB 2: 제세동기 -->
+        <div class="parable-content" id="parable-1">
+          <p class="parable-story">
+            심장이 멎어 응급실로 실려 온 환자가 있습니다.
+            의사가 제세동기로 강한 전기 충격을 가하자, 멈췄던 심장이 다시 쿵쾅쿵쾅 뛰기 시작하며 환자가 눈을 뜨고 숨을 쉽니다.
+            그는 눈앞의 의사를 보며 "살려주셔서 감사합니다"라고 부르짖습니다.
+          </p>
+          <div class="parable-insight">
+            💡 <strong>복음의 진실:</strong> 영적으로 죽어 있던 우리가 스스로 하나님을 찾아갈 수는 없습니다.
+            성령께서 먼저 내 죽은 영혼에 생명의 호흡을 불어넣으셨기에, 비로소 내 마음에 "예수님이 필요하다"는 갈망이 살아 움직이는 것입니다.
+          </div>
+          <figure class="scripture-box compact">
+            <blockquote>“그는 허물과 죄로 죽었던 너희를 살리셨도다”</blockquote>
+            <figcaption class="scripture-ref">에베소서 2:1 · <span class="ver">개역개정</span></figcaption>
+          </figure>
+        </div>
+
+        <!-- TAB 3: 녹슨 빗장 -->
+        <div class="parable-content" id="parable-2">
+          <p class="parable-story">
+            수십 년간 사람의 발길이 끊겨 녹슬고 얼어붙은 철문이 있었습니다.
+            안에서도 밖에서도 인간의 힘으로는 그 육중한 쇠빗장을 열 수 없었습니다.
+            그런데 바깥에서 주인의 따스한 음성이 들려오고 햇살 같은 빛이 문틈으로 스며들자, 얼어붙었던 쇠빗장이 안쪽에서 스르르 녹아내리며 문이 활짝 열렸습니다.
+          </p>
+          <div class="parable-insight">
+            💡 <strong>복음의 진실:</strong> 영접은 내가 억지로 결심해서 쇠문을 연 것이 아닙니다.
+            주님의 복음과 성령의 따뜻한 은혜가 내 고집스러운 마음에 닿아, '그분을 맞이하고 싶다'는 소원을 일으켜 주셨기에 문이 열린 것입니다.
+          </div>
+          <figure class="scripture-box compact">
+            <blockquote>“또 새 영을 너희 속에 두고 새 마음을 너희에게 주되 너희 육신에서 굳은 마음을 제거하고 부드러운 마음을 줄 것이며”</blockquote>
+            <figcaption class="scripture-ref">에스겔 36:26 · <span class="ver">개역개정</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- STEP 05 -->
+      <article class="step-card">
+        <div class="step-num">STEP 05 · 참된 영접</div>
+        <h2>영접이란 무엇인가 : 붙잡힘의 신비</h2>
+        <p>
+          예수님을 영접한다는 것은 기도문 한 번 따라 읽고 끝나는 가벼운 결심도, 내가 하나님께 해 드리는 선행도 아닙니다.
+        </p>
+        <p>
+          내 고집과 스스로 의로워지려는 시도를 멈추고, 죄를 돌이키며(회개),
+          나를 살리기 위해 내려오신 유일한 밧줄이신 예수 그리스도께 나를 온전히 맡기는 것(믿음)입니다.
+          나의 의와 힘을 완전히 내려놓고 그분께 나를 내던지는 거룩한 항복입니다.
+        </p>
+        <figure class="scripture-box">
+          <blockquote>“내가 이미 얻었다 함도 아니요 온전히 이루었다 함도 아니라 오직 내가 그리스도 예수께 잡힌 바 된 그것을 잡으려고 달려가노라”</blockquote>
+          <figcaption class="scripture-ref">빌립보서 3:12 · <span class="ver">개역개정</span></figcaption>
+        </figure>
+        <div class="highlight-box gold">
+          사도 바울의 이 고백을 우리말로 풀면 이렇습니다: “내가 그리스도를 붙잡은 것이 아니라, 실상은 그리스도께서 나를 붙잡아 주신 것입니다.”
+        </div>
+      </article>
+
+    </div><!-- /.flow -->
+
+    <!-- 기도 -->
     <section class="prayer-card">
       <h2>마음을 열어 드리는 조용한 고백</h2>
       <p class="prayer-intro">
@@ -965,16 +1123,16 @@
       </p>
       <div class="prayer-body">
         <p>
-          "하나님, 저는 제 힘으로는 제 삶을 구원할 수 없는 죄인임을 고백합니다. 
-          인생의 파도 속에서 제 고집과 힘으로 허우적대며 살아왔습니다.
+          "하나님, 저는 제 힘으로는 제 삶을 구원할 수 없는 죄인임을 고백합니다.
+          하나님을 떠나 제 고집과 힘으로 허우적대며 살아왔습니다.
         </p>
         <p>
-          그러나 오늘, 제 차가운 마음에 찾아오셔서 복음의 말씀을 들려주시고, 
+          그러나 오늘, 제 차가운 마음에 찾아오셔서 복음의 말씀을 들려주시고,
           예수님을 향해 마음의 문을 열 수 있는 은혜를 주시니 감사합니다.
         </p>
         <p>
-          값없이 십자가에서 나를 위해 생명을 내어주신 예수 그리스도를 바라봅니다. 
-          내 손에 쥐여주신 구원의 밧줄을 꼭 붙잡고, 
+          값없이 십자가에서 나를 위해 생명을 내어주신 예수 그리스도를 바라봅니다.
+          내 손에 쥐여주신 구원의 밧줄을 꼭 붙잡고,
           이제 제 삶 전체를 주님의 선하신 손에 맡겨드립니다.
         </p>
         <p style="text-align:right; font-weight:700;">
@@ -982,11 +1140,12 @@
         </p>
       </div>
       <div class="prayer-footer">
-        이 고백은 당신이 구원을 이루어낸 공로가 아니라, 이미 당신 안에서 일하기 시작하신 성령 하나님의 아름다운 열매입니다.
+        이 고백은 당신이 구원을 이루어낸 공로가 아니라,<br>
+        이미 당신의 마음을 두드리신 하나님의 은혜가 맺은 첫 열매입니다.
       </div>
     </section>
 
-    <!-- STEP 7: 고백의 근거 -->
+    <!-- 고백의 근거 -->
     <article class="step-card">
       <div class="step-num">말씀 위에 선 고백</div>
       <h2>이 고백은 어디에서 오는가</h2>
@@ -997,9 +1156,22 @@
         <blockquote>“영접하는 자 곧 그 이름을 믿는 자들에게는 하나님의 자녀가 되는 권세를 주셨으니 이는 혈통으로나 육정으로나 사람의 뜻으로 나지 아니하고 오직 하나님께로부터 난 자들이니라”</blockquote>
         <figcaption class="scripture-ref">요한복음 1:12-13 · <span class="ver">개역개정</span></figcaption>
       </figure>
+
+      <div class="creed-note">
+        <p class="creed-lead">행복한교회가 이 고백 위에 서 있는 자리</p>
+        <div class="creed-chips">
+          <span class="creed-chip">개혁주의 구원관</span>
+          <span class="creed-chip">하나님의 주권적 은혜</span>
+          <span class="creed-chip">성령의 효력 있는 부르심</span>
+        </div>
+        <p class="creed-text">
+          구원은 나의 결심에서 시작되지 않고 하나님의 주권적 은혜에서 시작되며,
+          성령께서 효력 있게 부르실 때 비로소 우리 마음이 열립니다. 이것이 성경이 가르치는 구원의 순서입니다.
+        </p>
+      </div>
     </article>
 
-    <!-- STEP 8: CHURCH CONNECT -->
+    <!-- 교회 연결 -->
     <section class="connect-card">
       <h3>문경 행복한교회가 함께 걷겠습니다</h3>
       <p>
@@ -1007,30 +1179,34 @@
         날마다 예수 그리스도로 참된 행복을 경험하는 말씀의 공동체로 당신을 초대합니다.
       </p>
 
-      <div class="contact-buttons">
-        <a href="tel:010-9819-5199" class="btn-contact btn-call">
-          📞 담임목사 전화하기
-        </a>
+      <div class="contact-primary">
         <a href="sms:010-9819-5199?body=행복한교회%20디지털%20전도지를%20보고%20연락드립니다." class="btn-contact btn-sms">
-          💬 문자로 이야기 나누기
+          💬 문자로 질문하기
         </a>
         <button type="button" class="btn-contact btn-share" onclick="shareKakao()">
-          💛 카톡으로 이 이야기 전하기
-        </button>
-        <button type="button" class="btn-contact btn-print" onclick="copyLink()">
-          🔗 링크 복사
+          💛 카카오톡으로 공유하기
         </button>
       </div>
 
+      <div class="contact-secondary">
+        <button type="button" class="btn-contact btn-ghost" onclick="copyLink()">
+          🔗 링크 복사
+        </button>
+        <a href="tel:010-9819-5199" class="btn-contact btn-ghost">
+          📞 전화하기
+        </a>
+      </div>
+
       <ul class="info-list">
+        <li><strong>교회:</strong> 대한예수교장로회(고신) 문경 행복한교회</li>
         <li><strong>예배 시간:</strong> 주일 오전 11:00 · 오후 1:30 | 수요기도회 오후 7:30</li>
         <li><strong>교회 위치:</strong> 경북 문경시 신흥시장길 23-4 (2층 행복한교회)</li>
-        <li><strong>담임목사:</strong> 최성광 목사 (고려신학대학원 54회)</li>
+        <li><strong>담임목사:</strong> 최성광 목사</li>
       </ul>
 
       <div class="qr-section">
         <img src="../images/qr-street-gospel.png" alt="디지털 전도지 QR코드" class="qr-img" />
-        <p class="qr-caption">📷 스마트폰 카메라로 비추면 이 전도지를 모바일에서 언제든 다시 읽으실 수 있습니다</p>
+        <p class="qr-caption">📷 스마트폰 카메라로 비추면 이 전도지를 언제든 다시 읽으실 수 있습니다</p>
       </div>
     </section>
 
@@ -1041,39 +1217,31 @@
 
   <!-- FOOTER -->
   <footer>
-    <p>대한예수교장로회(고신) 행복한교회 · 담임목사 최성광</p>
-    <p style="margin-top:6px; font-size:0.8rem; color:#64748b;">
-      <a href="../index.html">교회 공식 홈페이지</a> · <a href="https://www.youtube.com/@happy1ch" target="_blank" rel="noopener">유튜브 채널</a>
+    <p class="footer-church">대한예수교장로회(고신) 문경 행복한교회 · 담임목사 최성광</p>
+    <p class="footer-links">
+      <a href="../index.html">교회 공식 홈페이지</a> ·
+      <a href="https://www.youtube.com/@happy1ch" target="_blank" rel="noopener">유튜브 채널</a> ·
+      <a href="newcomer.html">새가족·교회 방문자용 안내</a>
     </p>
-    <p style="margin-top:8px; font-size:0.72rem; color:#64748b;">
-      성경 인용 · 『성경전서 개역개정판』(1998) 대한성서공회
-    </p>
+    <p class="footer-verse">성경 인용 · 『성경전서 개역개정판』(1998) 대한성서공회</p>
   </footer>
 
   <script>
-    // Tab switching for 3 Parables
+    // 세 가지 비유 탭
     function switchParable(index) {
       const tabs = document.querySelectorAll('.parable-tab-btn');
       const contents = document.querySelectorAll('.parable-content');
 
       tabs.forEach((tab, i) => {
-        if (i === index) {
-          tab.classList.add('active');
-        } else {
-          tab.classList.remove('active');
-        }
+        tab.classList.toggle('active', i === index);
       });
 
       contents.forEach((content, i) => {
-        if (i === index) {
-          content.classList.add('active');
-        } else {
-          content.classList.remove('active');
-        }
+        content.classList.toggle('active', i === index);
       });
     }
 
-    // Toast helper
+    // 토스트
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
@@ -1083,7 +1251,7 @@
       }, 2500);
     }
 
-    // Copy Link
+    // 링크 복사
     function copyLink() {
       const url = window.location.href;
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1107,7 +1275,7 @@
       showToast('🔗 복음 전도지 링크가 복사되었습니다!');
     }
 
-    // Share via Web Share API or Copy
+    // 카카오톡 공유 (Web Share API)
     function shareKakao() {
       const shareData = {
         title: '당신에게 던져진 구원의 밧줄 | 행복한교회',
