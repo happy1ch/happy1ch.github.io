@@ -96,13 +96,13 @@
       color: #fff;
     }
 
-    /* ── HERO ── */
+    /* ── SLIM HERO + MOBILE VERTICAL CARD DECK ── */
     .hero {
       position: relative;
-      background: linear-gradient(180deg, var(--deep) 0%, var(--navy) 58%, var(--hero-end) 100%);
+      background: linear-gradient(180deg, var(--deep) 0%, var(--navy) 68%, #163362 100%);
       color: #fff;
       text-align: center;
-      padding: 40px 0 0;
+      padding: 26px 0 34px;
       overflow: hidden;
     }
 
@@ -113,105 +113,400 @@
       left: 50%;
       transform: translateX(-50%);
       width: 660px;
-      height: 340px;
-      background: radial-gradient(circle, rgba(197, 155, 39, 0.22) 0%, transparent 68%);
+      height: 300px;
+      background: radial-gradient(circle, rgba(197, 155, 39, 0.2) 0%, transparent 68%);
       pointer-events: none;
     }
 
     .hero-inner {
       position: relative;
-      max-width: 660px;
-      margin: 0 auto;
-      padding: 0 24px;
+      max-width: 520px;
+      margin: 0 auto 20px;
+      padding: 0 20px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffd875;
+      background: rgba(255, 216, 117, 0.12);
+      border: 1px solid rgba(255, 216, 117, 0.28);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.8rem, 4.2vw, 2.9rem);
+      font-size: clamp(1.5rem, 4.5vw, 2.15rem);
       font-weight: 900;
-      line-height: 1.38;
-      letter-spacing: -0.035em;
-      margin-bottom: 14px;
+      line-height: 1.35;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
       color: #ffffff;
     }
 
     .hero h1 em {
       font-style: normal;
       color: #ffd875;
-      text-shadow: 0 0 22px rgba(197, 155, 39, 0.45);
+      text-shadow: 0 0 20px rgba(197, 155, 39, 0.45);
     }
 
     .hero-sub {
-      font-size: 1.02rem;
+      font-size: 0.92rem;
       color: #cbd5e1;
-      margin: 0 auto 20px;
-      line-height: 1.85;
+      margin: 0 auto;
+      line-height: 1.65;
       font-weight: 300;
     }
 
-    .hero-verse {
-      display: inline-block;
-      margin: 0 auto 24px;
-      padding: 12px 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      font-family: var(--font-serif);
-      font-size: 0.98rem;
-      line-height: 1.9;
-      color: #ffe6a8;
-    }
-
-    .hero-verse span {
-      display: block;
-      margin-top: 6px;
-      font-family: var(--font-sans);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      color: #a9bcd8;
-    }
-
-    /* 밧줄 이미지 — 진청색 헤더와 이어지고, 아래로 종이색에 스며듦 */
-    .hero-art {
+    /* ── CARD NEWS DECK (세로형 모바일 카드뉴스) ── */
+    .card-deck-section {
       position: relative;
-      width: 100%;
-      line-height: 0;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 0 18px;
     }
 
-    .hero-art img {
-      width: 100%;
-      height: min(58vw, 470px);
-      min-height: 250px;
-      object-fit: cover;
-      object-position: center 26%;
+    .deck-viewport {
+      position: relative;
+    }
+
+    .deck-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px 0 8px;
+    }
+    .deck-track::-webkit-scrollbar { display: none; }
+
+    .g-card {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      min-height: 492px;
+      border-radius: 22px;
+      padding: 26px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(5, 13, 28, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .g-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .g-card-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .g-card-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      opacity: 0.78;
+    }
+
+    .g-card-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .g-card h2 {
+      font-family: var(--font-serif);
+      font-size: 1.52rem;
+      font-weight: 900;
+      line-height: 1.38;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .g-card p {
+      font-size: 0.98rem;
+      line-height: 1.82;
+      margin-bottom: 12px;
+    }
+    .g-card p:last-child { margin-bottom: 0; }
+
+    .g-card-verse {
+      position: relative;
+      z-index: 2;
+      margin-top: 18px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.72;
+    }
+
+    .g-card-verse cite {
       display: block;
+      font-style: normal;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-top: 6px;
+      opacity: 0.85;
     }
 
-    .hero-art::before {
+    /* Card 1: Cover with Lifeline art */
+    .g-card--cover {
+      background: #0b1933 url('../images/gospel-lifeline.jpg') center 28% / cover no-repeat;
+      color: #ffffff;
+    }
+    .g-card--cover::before {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 34%;
+      inset: 0;
       background: linear-gradient(180deg,
-        var(--hero-end) 0%,
-        rgba(20, 46, 87, 0.72) 32%,
-        rgba(20, 46, 87, 0) 100%);
-      pointer-events: none;
+        rgba(8, 20, 44, 0.72) 0%,
+        rgba(10, 24, 50, 0.56) 44%,
+        rgba(8, 19, 40, 0.92) 100%);
+      z-index: 1;
+    }
+    .g-card--cover .g-card-tag {
+      background: rgba(255, 216, 117, 0.18);
+      color: #ffd875;
+      border: 1px solid rgba(255, 216, 117, 0.35);
+    }
+    .g-card--cover h2 {
+      font-size: 1.74rem;
+      color: #ffffff;
+    }
+    .g-card--cover h2 em {
+      font-style: normal;
+      color: #ffd875;
+    }
+    .g-card--cover p {
+      color: #e2e8f0;
+    }
+    .g-card--cover .g-card-verse {
+      background: rgba(10, 24, 50, 0.72);
+      border: 1px solid rgba(255, 216, 117, 0.32);
+      color: #ffe8ad;
+      backdrop-filter: blur(6px);
+    }
+    .swipe-hint {
+      position: relative;
+      z-index: 2;
+      margin-top: 14px;
+      text-align: right;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffd875;
+      letter-spacing: 0.02em;
     }
 
-    .hero-art::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 32%;
-      background: linear-gradient(0deg,
-        var(--cream) 0%,
-        var(--cream) 6%,
-        rgba(251, 249, 245, 0.9) 16%,
-        rgba(251, 249, 245, 0.55) 34%,
-        rgba(251, 249, 245, 0.22) 58%,
-        rgba(251, 249, 245, 0) 100%);
-      pointer-events: none;
+    /* Card 2: Warm Cream */
+    .g-card--cream {
+      background: #fffdf8;
+      color: #1f2937;
+      border: 1px solid #e7dec8;
+    }
+    .g-card--cream .g-card-tag {
+      background: #f1e9d4;
+      color: #7c5c12;
+    }
+    .g-card--cream .g-card-num { color: #8c7a5b; }
+    .g-card--cream h2 { color: var(--navy); }
+    .g-card--cream p { color: #374151; }
+    .g-card--cream .g-card-verse {
+      background: #f6efe0;
+      border-left: 4px solid var(--gold);
+      color: #46350c;
+    }
+
+    /* Card 3: Pure White + Navy/Teal */
+    .g-card--white {
+      background: #ffffff;
+      color: #1f2937;
+      border: 1px solid #dbe4f0;
+    }
+    .g-card--white .g-card-tag {
+      background: #e9f4f2;
+      color: #0b6b60;
+    }
+    .g-card--white .g-card-num { color: #64748b; }
+    .g-card--white h2 { color: var(--navy); }
+    .g-card--white p { color: #374151; }
+    .g-card--white .g-card-verse {
+      background: #f2f6fc;
+      border-left: 4px solid #3c5d91;
+      color: #1e3357;
+    }
+
+    /* Card 4: Deep Navy Insight */
+    .g-card--navy {
+      background: linear-gradient(155deg, #0e2246 0%, #193b70 100%);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 216, 117, 0.25);
+    }
+    .g-card--navy .g-card-tag {
+      background: rgba(255, 216, 117, 0.16);
+      color: #ffd875;
+    }
+    .g-card--navy .g-card-num { color: #a7b9d4; }
+    .g-card--navy h2 { color: #ffd875; }
+    .g-card--navy p { color: #e2e8f0; }
+    .g-card--navy .g-card-verse {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffe8ad;
+    }
+
+    /* Card 5: Warm Finale + CTA */
+    .g-card--finale {
+      background: linear-gradient(165deg, #fcf8ed 0%, #ffffff 65%, #f4f7fc 100%);
+      color: #1f2937;
+      border: 1px solid #e7d9b5;
+    }
+    .g-card--finale .g-card-tag {
+      background: var(--navy);
+      color: #ffd875;
+    }
+    .g-card--finale .g-card-num { color: #64748b; }
+    .g-card--finale h2 { color: var(--navy); }
+    .g-card--finale p { color: #374151; }
+    .g-card-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 16px;
+    }
+    .g-btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .g-btn:active { transform: scale(0.98); }
+    .g-btn-primary {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 8px 18px rgba(15, 35, 71, 0.2);
+    }
+    .g-btn-secondary {
+      background: #ffffff;
+      color: var(--navy);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    /* Deck Controls */
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+      gap: 10px;
+    }
+
+    .deck-nav-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, opacity 0.2s;
+    }
+    .deck-nav-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .deck-nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+    .deck-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .deck-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.3);
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .deck-dot.active {
+      width: 24px;
+      background: #ffd875;
+    }
+
+    .scroll-down-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .scroll-down-bar:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .story-divider {
+      text-align: center;
+      padding: 8px 16px 22px;
+    }
+    .story-divider span {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #a8811c;
+      margin-bottom: 4px;
+    }
+    .story-divider h2 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--navy);
+      font-weight: 700;
     }
 
     /* ── CONTAINER ── */
@@ -739,10 +1034,12 @@
       .contact-primary,
       .contact-secondary,
       .parable-tabs,
+      .card-deck-section,
+      .scroll-down-bar,
+      .story-divider,
+      .hero-kicker,
       #toast,
-      .hero::before,
-      .hero-art::before,
-      .hero-art::after {
+      .hero::before {
         display: none !important;
       }
 
@@ -869,10 +1166,15 @@
     @media (max-width: 620px) {
       :root { --rail: 24px; }
 
-      .hero { padding-top: 30px; }
-      .hero h1 { font-size: 1.72rem; }
-      .hero-sub { font-size: 0.97rem; }
-      .hero-verse { font-size: 0.92rem; padding: 10px 14px; }
+      .hero { padding: 18px 0 26px; }
+      .hero-inner { margin-bottom: 14px; }
+      .hero h1 { font-size: 1.48rem; }
+      .hero-sub { font-size: 0.88rem; }
+      .card-deck-section { padding: 0 14px; }
+      .g-card { min-height: 468px; padding: 22px 20px 20px; }
+      .g-card--cover h2 { font-size: 1.56rem; }
+      .g-card h2 { font-size: 1.38rem; }
+      .g-card p { font-size: 0.95rem; line-height: 1.76; }
 
       .container { padding: 20px 16px 60px; }
 
@@ -928,27 +1230,129 @@
     <button type="button" class="print-btn" onclick="window.print()">인쇄 / PDF</button>
   </header>
 
-  <!-- HERO -->
+  <!-- HERO + MOBILE VERTICAL CARD NEWS -->
   <section class="hero">
     <div class="hero-inner">
+      <span class="hero-kicker">한눈에 보는 1분 복음 카드</span>
       <h1>당신에게 던져진 <em>구원의&nbsp;밧줄</em></h1>
-      <p class="hero-sub">
-        지친 하루의 끝, 마음의 무게를 견디고 계신 당신에게<br>
-        조용하지만 가장 분명한 생명의 소식을 전합니다.
-      </p>
-      <div class="hero-verse">
-        “수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라”
-        <span>마태복음 11:28 · 개역개정</span>
+      <p class="hero-sub">옆으로 넘겨 핵심을 먼저 보시고, 아래에서 깊은 이야기를 이어 읽으실 수 있습니다.</p>
+    </div>
+
+    <div class="card-deck-section" aria-label="복음 핵심 카드뉴스">
+      <div class="deck-viewport">
+        <div class="deck-track" id="gospelDeck">
+
+          <!-- CARD 1 -->
+          <article class="g-card g-card--cover">
+            <div class="g-card-top">
+              <span class="g-card-tag">01 · 은혜의 시작</span>
+              <span class="g-card-num">1 / 5</span>
+            </div>
+            <div class="g-card-body">
+              <h2>열심히 살았는데,<br>왜 마음은 <em>허전할까요</em></h2>
+              <p>이유 모를 공허함과 삶의 무게가 문득 찾아왔다면, 지금 하나님께서 지친 당신의 마음을 조용히 두드리고 계신 것일지도 모릅니다.</p>
+              <div class="g-card-verse">
+                “수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라”
+                <cite>마태복음 11:28 · 개역개정</cite>
+              </div>
+              <div class="swipe-hint">옆으로 밀어서 보기 →</div>
+            </div>
+          </article>
+
+          <!-- CARD 2 -->
+          <article class="g-card g-card--cream">
+            <div class="g-card-top">
+              <span class="g-card-tag">02 · 우리의 현실</span>
+              <span class="g-card-num">2 / 5</span>
+            </div>
+            <div class="g-card-body">
+              <h2>스스로 문을 열 수 없는 마음</h2>
+              <p>성실함과 도덕으로 버텨 보려 해도, 깊은 공허함과 죽음의 두려움은 내 힘으로 풀 수 없습니다.</p>
+              <p>거센 파도에 빠진 사람이 허우적거릴수록 더 깊이 가라앉듯, 하나님을 떠난 우리는 스스로를 구원할 힘이 없습니다.</p>
+              <div class="g-card-verse">
+                “모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니”
+                <cite>로마서 3:23 · 개역개정</cite>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3 -->
+          <article class="g-card g-card--white">
+            <div class="g-card-top">
+              <span class="g-card-tag">03 · 값없는 선물</span>
+              <span class="g-card-num">3 / 5</span>
+            </div>
+            <div class="g-card-body">
+              <h2>조건 없이 건네신 십자가</h2>
+              <p>하나님은 “착해지면 구원해 줄게”라고 조건을 달지 않으셨습니다.</p>
+              <p>죄 없는 아들 예수님께서 십자가에서 우리의 모든 빚을 대신 갚으시고 다시 살아나셨습니다. 구원은 내 공로가 아니라 거저 주시는 선물입니다.</p>
+              <div class="g-card-verse">
+                “이것은 너희에게서 난 것이 아니요 하나님의 선물이라”
+                <cite>에베소서 2:8 · 개역개정</cite>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4 -->
+          <article class="g-card g-card--navy">
+            <div class="g-card-top">
+              <span class="g-card-tag">04 · 붙잡힘의 신비</span>
+              <span class="g-card-num">4 / 5</span>
+            </div>
+            <div class="g-card-body">
+              <h2>내가 잡은 게 아니라,<br>쥐여주신 은혜</h2>
+              <p>거친 바다 위, 마비된 손 위로 굵은 밧줄이 내려왔습니다. 나를 살린 건 내 손아귀의 힘이 아니라 위에서 던져진 밧줄입니다.</p>
+              <p>지금 마음에 작은 울림이 생겼다면, 성령께서 이미 내 손에 그 밧줄을 쥐여주신 것입니다.</p>
+              <div class="g-card-verse">
+                “오직 내가 그리스도 예수께 잡힌 바 된 그것을 잡으려고 달려가노라”
+                <cite>빌립보서 3:12 · 개역개정</cite>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 5 -->
+          <article class="g-card g-card--finale">
+            <div class="g-card-top">
+              <span class="g-card-tag">05 · 마음 여는 초대</span>
+              <span class="g-card-num">5 / 5</span>
+            </div>
+            <div class="g-card-body">
+              <h2>혼자 걷지 않아도 됩니다</h2>
+              <p>잠시 눈을 감고 <strong>“하나님, 제 힘으로는 안 됩니다. 주님이 건네신 손을 붙잡습니다”</strong>라고 고백해 보세요.</p>
+              <p>더 깊은 비유와 말씀, 기도문이 아래에 준비되어 있습니다. 궁금한 점은 편하게 문자로 물어보셔도 좋습니다.</p>
+              <div class="g-card-actions">
+                <a href="#full-story" class="g-btn g-btn-primary">↓ 아래에서 전체 이야기 읽기</a>
+                <a href="sms:010-9819-5199?body=행복한교회%20디지털%20전도지를%20보고%20연락드립니다." class="g-btn g-btn-secondary">💬 문자로 질문하기</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="deck-controls">
+        <button type="button" class="deck-nav-btn" id="deckPrev" aria-label="이전 카드">‹</button>
+        <div class="deck-dots" id="deckDots" aria-label="카드 위치">
+          <button type="button" class="deck-dot active" onclick="goCard(0)" aria-label="1번 카드"></button>
+          <button type="button" class="deck-dot" onclick="goCard(1)" aria-label="2번 카드"></button>
+          <button type="button" class="deck-dot" onclick="goCard(2)" aria-label="3번 카드"></button>
+          <button type="button" class="deck-dot" onclick="goCard(3)" aria-label="4번 카드"></button>
+          <button type="button" class="deck-dot" onclick="goCard(4)" aria-label="5번 카드"></button>
+        </div>
+        <button type="button" class="deck-nav-btn" id="deckNext" aria-label="다음 카드">›</button>
       </div>
     </div>
 
-    <figure class="hero-art">
-      <img src="../images/gospel-lifeline.jpg" alt="폭풍우가 몰아치는 바다 위로 구원의 밧줄이 내려오는 그림" />
-    </figure>
+    <a href="#full-story" class="scroll-down-bar">전체 글 자세히 읽기 ↓</a>
   </section>
 
   <!-- MAIN CONTENT -->
-  <main class="container">
+  <main class="container" id="full-story">
+
+    <div class="story-divider">
+      <span>DEEP STORY</span>
+      <h2>더 자세히 읽고 싶으신 분을 위한 이야기</h2>
+    </div>
 
     <div class="flow">
 
@@ -1228,6 +1632,44 @@
   </footer>
 
   <script>
+    // 세로형 카드뉴스 덱 컨트롤
+    const deck = document.getElementById('gospelDeck');
+    const dots = document.querySelectorAll('#deckDots .deck-dot');
+    const prevBtn = document.getElementById('deckPrev');
+    const nextBtn = document.getElementById('deckNext');
+    let currentCard = 0;
+
+    function updateDeckUI(idx) {
+      currentCard = Math.max(0, Math.min(4, idx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === currentCard));
+      if (prevBtn) prevBtn.disabled = currentCard === 0;
+      if (nextBtn) nextBtn.disabled = currentCard === 4;
+    }
+
+    function goCard(idx) {
+      if (!deck) return;
+      const cards = deck.querySelectorAll('.g-card');
+      if (cards[idx]) {
+        deck.scrollTo({ left: cards[idx].offsetLeft - deck.offsetLeft, behavior: 'smooth' });
+        updateDeckUI(idx);
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goCard(currentCard - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goCard(currentCard + 1));
+    if (deck) {
+      let scrollTimer;
+      deck.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const w = deck.clientWidth || 1;
+          const idx = Math.round(deck.scrollLeft / w);
+          updateDeckUI(idx);
+        }, 50);
+      });
+      updateDeckUI(0);
+    }
+
     // 세 가지 비유 탭
     function switchParable(index) {
       const tabs = document.querySelectorAll('.parable-tab-btn');
