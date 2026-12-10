@@ -62,7 +62,9 @@
 
 | 날짜 | 수정자 | 위치 | 무엇을 했나 | 커밋 |
 |---|---|---|---|---|
-| 2026-12-10 | 피클(Happy Choi) | `CHANGELOG.md` | 이 이력 파일 신설 (규칙·구조·최근 이력 정리) | 이 커밋 |
+| 2026-12-10 | 피클(Happy Choi) | `CHANGELOG.md` | 이 이력 파일 신설 (규칙·구조·최근 이력 정리) | `0bcfbe0` |
+| 2026-12-10 | 피클(Happy Choi) | `images/og-gospel.jpg`·`images/favicon.png` | 전도지 공유 카드(1200×630)·홈 아이콘(512) 신규 | 이 커밋 |
+| 2026-12-10 | 피클(Happy Choi) | `gospel/draft.html` | 전도지 v2 개선 초안(검토용·색인 제외) | 이 커밋 |
 | 2026-12-10 | 최성광 목사님 | `gospel/index.html` | 전도지 성경 인용 32건 개역개정 전문 복원, 카드뉴스 문구 개선 | `3bc09fd` |
 | 2026-12-10 | 자동화(GitHub Actions) | `index.html` | 최신 설교 영상 반영 (주일·수요 스케줄 자동) | `46692e6` 등 |
 | 2026-12-10 | 최성광 목사님 | `index.html` | 허브 푸터 문구 다듬기 | `882c943` |
@@ -99,7 +101,7 @@
 
 | 날짜 | 상태 | 내용 |
 |---|---|---|
-| 2026-12-10 | **검토 대기** | `gospel/draft.html` — 전도지 v2 개선 초안. OG 메타 정합, `?src=` 유입 추적, 교회 안내 상단 배치, 4~5번 카드 회개·의탁 문구 보강, 본문·카드 글자 크기 확대. 목사님 확인 후 `gospel/index.html`로 승격 |
+| 2026-12-10 | **검토 대기** | `gospel/draft.html` — 전도지 v2 개선 초안(미리보기 `https://happy1ch.github.io/gospel/draft.html`). OG 메타 정합, `?src=` 유입 추적, 교회 안내 상단 배치, 4~5번 카드 회개·의탁 문구 보강, 본문·카드 글자 크기 확대. 목사님 확인 후 `gospel/index.html`로 승격 |
 | 2026-12-10 | **개통 대기** | 전도지 방문 통계 수집 엔드포인트(`GOSPEL_STATS_ENDPOINT`). 대시보드는 비공개 서재 `do-happy1ch.vercel.app/gospel-stats.html` |
 
 ---
