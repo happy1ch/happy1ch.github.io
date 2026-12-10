@@ -33,7 +33,7 @@
 
 ---
 
-## 3. 현재 구조 (2026-12-10 기준)
+## 3. 현재 구조 (2026-12-11 기준)
 
 | 경로 | 페이지 | 성격 |
 |---|---|---|
@@ -62,6 +62,7 @@
 
 | 날짜 | 수정자 | 위치 | 무엇을 했나 | 커밋 |
 |---|---|---|---|---|
+| 2026-12-11 | 피클(Happy Choi) | `gospel/index.html` | **전도지 v2 라이브 승격** — `draft.html` v2 본문을 `index.html`에 반영, 검색 차단(`noindex`) 태그 제거, OG·canonical을 `https://happy1ch.github.io/gospel/`로 정합, 카카오톡 채널 버튼·방문 추적(`gospelTrack`, ?src= 유입) 적용. 승격 후 중복 초안 파일 `draft.html` 삭제(이력은 커밋에 보존) | 이 커밋 |
 | 2026-12-10 | 피클(Happy Choi) | `gospel/draft.html`·`gospel/newcomer.html` | 교회 연결 영역에 카카오톡 채널 버튼·안내 문구 추가(모바일 390px·인쇄 7쪽 유지 확인) | 이 커밋 |
 | 2026-12-10 | 피클(Happy Choi) | `CHANGELOG.md` | 이 이력 파일 신설 (규칙·구조·최근 이력 정리) | `0bcfbe0` |
 | 2026-12-10 | 피클(Happy Choi) | `images/og-gospel.jpg`·`images/favicon.png` | 전도지 공유 카드(1200×630)·홈 아이콘(512) 신규 | 이 커밋 |
@@ -102,7 +103,6 @@
 
 | 날짜 | 상태 | 내용 |
 |---|---|---|
-| 2026-12-10 | **검토 대기** | `gospel/draft.html` — 전도지 v2 개선 초안(미리보기 `https://happy1ch.github.io/gospel/draft.html`). OG 메타 정합, `?src=` 유입 추적, 교회 안내 상단 배치, 4~5번 카드 회개·의탁 문구 보강, 본문·카드 글자 크기 확대, 교회 연결 영역 카카오톡 채널 버튼. 목사님 확인 후 `gospel/index.html`로 승격 (승격 시 `newcomer.html`의 채널 버튼도 함께 반영됨) |
 | 2026-12-10 | **개통 대기** | 전도지 방문 통계 수집 엔드포인트(`GOSPEL_STATS_ENDPOINT`). 대시보드는 비공개 서재 `do-happy1ch.vercel.app/gospel-stats.html` |
 
 ---
