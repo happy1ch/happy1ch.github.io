@@ -1042,6 +1042,24 @@
       color: var(--navy);
     }
 
+    /* 카카오톡 채널 연결 — 공유 버튼(노란 채움)과 구분되게 노란 테두리형 */
+    .btn-channel {
+      background: #fffef6;
+      color: #191919;
+      box-shadow: inset 0 0 0 1.5px #f4d500, 0 6px 14px rgba(197, 155, 39, 0.14);
+    }
+    .btn-channel:hover {
+      background: #fffbdc;
+      transform: translateY(-2px);
+    }
+    .channel-hint {
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: #7b8798;
+      margin: 2px 0 0;
+      text-align: center;
+    }
+
     .info-list {
       list-style: none;
       font-size: 1.02rem;
@@ -1718,9 +1736,13 @@
         <a href="sms:010-9819-5199?body=행복한교회%20디지털%20전도지를%20보고%20연락드립니다." class="btn-contact btn-sms">
           💬 문자로 질문하기
         </a>
+        <a href="https://pf.kakao.com/_xlJrxmX" target="_blank" rel="noopener noreferrer" class="btn-contact btn-channel" data-track="kakao_channel">
+          💛 카카오톡 채널로 문의하기
+        </a>
         <button type="button" class="btn-contact btn-share" onclick="shareKakao()">
           💛 카카오톡으로 공유하기
         </button>
+        <p class="channel-hint">카카오톡 채널을 추가하시면 1:1 채팅으로 바로 문의하실 수 있습니다.</p>
       </div>
 
       <div class="contact-secondary">
@@ -1936,6 +1958,11 @@
       // 문자·전화로 이어지면 공유(반응) 클릭으로 집계
       document.querySelectorAll('a[href^="sms:"]').forEach(function (a) {
         a.addEventListener('click', function () { send('share', { via: 'sms' }); });
+      });
+
+      // 카카오톡 채널로 이어지면 채널 경로로 따로 집계
+      document.querySelectorAll('[data-track="kakao_channel"]').forEach(function (a) {
+        a.addEventListener('click', function () { send('share', { via: 'kakao_channel' }); });
       });
 
       if (DEBUG) console.log('[gospel-stats] src =', SRC, '/ sid =', SID);
