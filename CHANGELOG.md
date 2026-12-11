@@ -43,6 +43,7 @@
 | `/gallery.html` | 교회 사진 | 공개 |
 | `/gospel/` | 디지털 복음 전도지(길거리용) | 공개 · QR 배포용 |
 | `/gospel/newcomer.html` | 새가족·방문자용 심층 복음 안내 | 공개 |
+| `/christmas/` | 성탄 복음 카드 8장 | 공개 · 웹에서 한 장씩 보기 |
 | `/guide/` | 목회자 AI 따라하기 가이드 허브 | 공개 |
 | `/54th/` | 고려신학대학원 54회 동기회 가이드북 | 공개 |
 | `/sp6.html` | 커즈와일 SP6 반주 사운드 가이드 | 공개 |
@@ -62,6 +63,7 @@
 
 | 날짜 | 수정자 | 위치 | 무엇을 했나 | 커밋 |
 |---|---|---|---|---|
+| 2026-12-11 | 외부 AI(Cursor·Grok) | `christmas/` | 성탄 복음 카드 8장 웹 페이지 추가. 휴대폰은 한 장씩 넘기기(스와이프·이전/다음·1/8·키보드 화살표), 넓은 화면은 가운데 보기, 전체 카드 보기. 아래 1분 복음(`?src=christmas-web`)·성탄 예배·카카오톡 채널·공유. 카드는 무손실 WebP. 기존 페이지는 수정하지 않음 | 이 커밋 |
 | 2026-12-11 | 피클(Happy Choi) | `gospel/index.html` | **전도지 v2 라이브 승격** — `draft.html` v2 본문을 `index.html`에 반영, 검색 차단(`noindex`) 태그 제거, OG·canonical을 `https://happy1ch.github.io/gospel/`로 정합, 카카오톡 채널 버튼·방문 추적(`gospelTrack`, ?src= 유입) 적용. 승격 후 중복 초안 파일 `draft.html` 삭제(이력은 커밋에 보존) | 이 커밋 |
 | 2026-12-10 | 피클(Happy Choi) | `gospel/draft.html`·`gospel/newcomer.html` | 교회 연결 영역에 카카오톡 채널 버튼·안내 문구 추가(모바일 390px·인쇄 7쪽 유지 확인) | 이 커밋 |
 | 2026-12-10 | 피클(Happy Choi) | `CHANGELOG.md` | 이 이력 파일 신설 (규칙·구조·최근 이력 정리) | `0bcfbe0` |
