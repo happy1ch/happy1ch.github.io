@@ -31,7 +31,6 @@
   <meta name="theme-color" content="#1F4D3A" />
   <link rel="icon" href="/images/favicon.png" />
   <link rel="apple-touch-icon" href="/images/favicon.png" />
-  <link rel="preload" as="image" href="cards/card-1.webp" type="image/webp" fetchpriority="high" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -41,6 +40,7 @@
 
   <script>window.va = window.va || function () { (window.va.q = window.va.q || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
+  <script>document.documentElement.classList.add('js');</script>
 
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -49,13 +49,15 @@
       --green: #3F7D55;
       --blue: #4F9BB3;
       --gold: #B8892B;
-      --gold-on-dark: #E3B447;
+      --gold-d: #8A6414;
+      --gold-l: #E3B447;
       --bg: #F7F8EE;
       --dark: #1F4D3A;
-      --text: #1F2A24;
-      --card: 500px;
+      --ink: #1F2A24;
+      --card: 36rem;
       --serif: "Noto Serif KR", "Apple Myungjo", "Batang", Georgia, serif;
       --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
     }
 
     html { scroll-behavior: smooth; }
@@ -63,12 +65,12 @@
     body {
       margin: 0;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       font-family: var(--sans);
       font-size: 17px;
       line-height: 1.7;
       word-break: keep-all;
-      overflow-x: hidden;
+      overflow-wrap: break-word;
     }
 
     .skip {
@@ -89,208 +91,423 @@
       outline: 3px solid var(--dark);
       outline-offset: 3px;
     }
-    .site-header :focus-visible { outline-color: var(--gold-on-dark); }
 
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
+    h1.sr-only { margin: 0; }
+
+    .viewer {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background: var(--dark);
-      color: var(--bg);
-    }
-
-    .brand {
-      font-family: var(--serif);
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--bg);
-      text-decoration: none;
-      letter-spacing: -0.01em;
-    }
-    .brand:hover { color: var(--gold-on-dark); }
-
-    .view-toggle {
-      flex: 0 0 auto;
-      min-height: 40px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(227, 180, 71, 0.7);
-      background: transparent;
-      color: var(--gold-on-dark);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .view-toggle:hover { background: rgba(227, 180, 71, 0.12); }
-
-    .intro {
-      max-width: 36rem;
-      margin: 0 auto;
-      padding: 22px 20px 12px;
-      text-align: center;
-    }
-
-    h1 {
-      margin: 0 0 6px;
-      font-family: var(--serif);
-      font-weight: 700;
-      font-size: clamp(1.45rem, 4.6vw, 2rem);
-      line-height: 1.4;
-      color: var(--dark);
-    }
-
-    .lead {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    .viewer-frame {
+      flex-direction: column;
       width: min(var(--card), 100%);
-      margin: 8px auto 0;
-    }
-
-    .viewer.is-grid .viewer-frame {
-      width: min(960px, 100%);
+      margin: 0 auto;
     }
 
     .track {
       position: relative;
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+      touch-action: pan-y;
       overscroll-behavior-x: contain;
-      border-radius: 0;
     }
-    .track::-webkit-scrollbar { display: none; }
-    .track:focus-visible { outline-offset: 4px; }
 
-    .slide {
-      flex: 0 0 100%;
+    .card {
+      position: relative;
+      background: #fff;
+      color: var(--ink);
+      padding: calc(1.35rem + env(safe-area-inset-top)) 1.2rem 1.15rem;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .card.dark {
+      background: var(--dark);
+      color: var(--bg);
+    }
+
+    .js .viewer:not(.is-ready) .card:not(:first-of-type) {
+      position: absolute;
       width: 100%;
-      min-width: 0;
+      left: 0;
+      top: 0;
+      visibility: hidden;
+    }
+
+    .viewer.is-ready:not(.is-grid) .track { overflow: hidden; }
+    .viewer.is-ready:not(.is-grid) .card {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+    }
+
+    .frame {
+      position: absolute;
+      inset: 10px;
+      border: 1.5px solid rgba(227, 180, 71, 0.75);
+      pointer-events: none;
+    }
+    .frame::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(227, 180, 71, 0.4);
+    }
+
+    .content { position: relative; z-index: 1; }
+    .cover .content,
+    .last .content { text-align: center; }
+
+    .star { display: block; margin: 0 auto; }
+    .cover .star { width: 4.4rem; height: 4.4rem; }
+    .last .star { width: 2.5rem; height: 2.5rem; }
+
+    .kicker {
+      margin: 1.15rem 0 0;
+      font-weight: 500;
+      font-size: 0.92rem;
+      letter-spacing: 0.22em;
+      color: var(--gold-l);
+    }
+
+    .label {
+      margin: 0 0 0.7rem;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+      color: var(--gold-d);
+    }
+
+    .card h2 {
       margin: 0;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(1.7rem, 6.5vw, 2.45rem);
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: var(--green);
+    }
+    .card.dark h2 { color: var(--bg); }
+    .cover h2 { margin-top: 1.15rem; }
+    .last h2 { margin-top: 0.7rem; font-size: clamp(1.55rem, 5.8vw, 2.15rem); }
+
+    .rule {
+      width: 3rem;
+      height: 3px;
+      margin: 1rem 0 1.1rem;
+      border: 0;
+      background: var(--gold);
+    }
+    .cover .rule,
+    .last .rule {
+      margin-right: auto;
+      margin-left: auto;
+      background: var(--gold-l);
     }
 
-    .slide img {
-      display: block;
-      width: 100%;
-      height: auto;
-      background: #e7eadc;
-      -webkit-user-drag: none;
-      user-select: none;
+    .sub {
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 4.4vw, 1.45rem);
+      line-height: 1.5;
     }
+    .publine {
+      margin: 1.35rem 0 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      opacity: 0.92;
+    }
+
+    .body {
+      margin: 0;
+      font-size: clamp(1.05rem, 3.5vw, 1.125rem);
+      line-height: 1.65;
+    }
+    .body + .body { margin-top: 0.85rem; }
+
+    .verse {
+      margin: 1rem 0;
+      padding: 0.1rem 0 0.1rem 0.9rem;
+      border-left: 3px solid var(--gold);
+    }
+    .verse q {
+      display: block;
+      quotes: none;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(1.08rem, 3.7vw, 1.22rem);
+      line-height: 1.55;
+    }
+    .verse cite {
+      display: block;
+      margin-top: 0.4rem;
+      font-style: normal;
+      font-weight: 500;
+      font-size: 0.86rem;
+      letter-spacing: 0.02em;
+      color: var(--gold-d);
+    }
+
+    .tight5 .verse { margin: 0.85rem 0; }
+    .tight5 .body + .body { margin-top: 0.7rem; }
+
+    .compact .rule { margin: 0.7rem 0 0.75rem; }
+    .compact .verse { margin: 0.65rem 0 0.7rem; }
+    .compact .body { line-height: 1.55; }
+    .compact .prayer { margin-top: 0.75rem; }
+
+    .prayer {
+      margin-top: 1rem;
+      padding: 0.95rem 1rem;
+      background: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+    }
+    .prayer h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--sans);
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--green);
+    }
+    .prayer p {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1.02rem, 3.4vw, 1.08rem);
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .steps {
+      margin: 0 0 1rem;
+      padding: 0;
+      list-style: none;
+    }
+    .steps li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+      font-size: clamp(1.05rem, 4vw, 1.22rem);
+      font-weight: 600;
+    }
+    .steps .n {
+      display: grid;
+      flex: 0 0 2rem;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--bg);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .info {
+      padding: 0.95rem 1rem 1.05rem;
+      background: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+    }
+    .info h3 {
+      margin: 0 0 0.55rem;
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 4.4vw, 1.4rem);
+      font-weight: 700;
+      color: var(--green);
+    }
+    .info dl { margin: 0; }
+    .info-row {
+      display: grid;
+      grid-template-columns: 5.4em 1fr;
+      gap: 0.1rem 0.65rem;
+      margin: 0.4rem 0;
+      font-size: clamp(0.98rem, 3.4vw, 1.05rem);
+      line-height: 1.5;
+    }
+    .info dt { font-weight: 700; color: var(--green); }
+    .info dd { margin: 0; }
+    .info .id { display: block; font-size: 0.92em; font-weight: 500; }
+
+    .invite {
+      margin: 0.85rem 0 0;
+      font-size: clamp(1rem, 3.6vw, 1.12rem);
+      font-weight: 500;
+    }
+    .invite b { color: var(--gold-l); font-weight: 700; }
+
+    .card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 22rem;
+      min-height: 52px;
+      margin: 1.05rem auto 0;
+      padding: 0.75rem 1rem;
+      border-radius: 14px;
+      background: var(--gold-l);
+      color: var(--dark);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .card-btn:hover { background: #f0c86a; }
+
+    .qr-only { display: none; }
+    .url {
+      margin: 0.85rem 0 0;
+      font-size: clamp(1rem, 4.1vw, 1.28rem);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .url a {
+      color: var(--gold-l);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .url a:hover { text-decoration: underline; }
+    .contact {
+      margin: 0.9rem 0 0;
+      font-size: clamp(0.98rem, 3.4vw, 1.05rem);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .contact a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .greet {
+      margin: 0.95rem 0 0;
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 4vw, 1.35rem);
+      letter-spacing: 0.04em;
+    }
+    .credit2 {
+      margin: 0.7rem 0 0;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      opacity: 0.8;
+    }
+
+    .foot {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.45rem;
+      padding-top: 0.15rem;
+    }
+    .wm {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--green);
+    }
+    .pg {
+      font-weight: 500;
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+      opacity: 0.72;
+    }
+    .dark .wm,
+    .dark .pg { color: var(--bg); }
+    .dark .pg { opacity: 0.8; }
 
     .controls {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px 8px 4px;
-    }
-
-    .nav-btn {
-      min-width: 5.6rem;
-      min-height: 44px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(31, 77, 58, 0.28);
+      width: max-content;
+      max-width: calc(100% - 24px);
+      margin: 14px auto 6px;
+      padding: 4px;
       background: #fff;
+      border: 1px solid rgba(31, 77, 58, 0.08);
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(31, 77, 58, 0.1);
+    }
+    .arrow {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
       color: var(--dark);
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 600;
       cursor: pointer;
     }
-    .nav-btn:hover { border-color: var(--green); }
-    .nav-btn[aria-disabled="true"] {
-      opacity: 0.38;
-      cursor: default;
-    }
-
+    .arrow:hover { background: rgba(63, 125, 85, 0.1); }
+    .arrow[aria-disabled="true"] { opacity: 0.28; cursor: default; }
     .indicator {
-      min-width: 4.2rem;
-      margin: 0;
+      min-width: 2.7rem;
+      margin: 0 2px;
       text-align: center;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      font-weight: 600;
       letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
       color: var(--dark);
     }
-
-    .noscript {
-      margin: 8px 16px 0;
-      text-align: center;
-      font-size: 0.92rem;
+    .view-toggle {
+      margin: 0 4px 0 2px;
+      padding: 8px 12px 8px 10px;
+      border: 0;
+      border-left: 1px solid rgba(31, 77, 58, 0.1);
+      border-radius: 0 999px 999px 0;
+      background: transparent;
+      color: var(--green);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
     }
+    .view-toggle:hover { background: rgba(63, 125, 85, 0.08); }
 
+    .viewer.is-grid .controls {
+      position: sticky;
+      top: 8px;
+      z-index: 6;
+      order: -1;
+    }
+    .viewer.is-grid .arrow,
+    .viewer.is-grid .indicator { display: none; }
     .viewer.is-grid .track {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      height: auto !important;
       overflow: visible;
-      scroll-snap-type: none;
-      padding: 4px 16px 8px;
     }
-    .viewer.is-grid .slide {
-      flex: none;
-      width: auto;
-      scroll-snap-align: unset;
-      scroll-snap-stop: normal;
-    }
-    .viewer.is-grid .slide img {
-      border-radius: 12px;
-      box-shadow: 0 8px 24px rgba(31, 77, 58, 0.1);
-    }
-    .viewer.is-grid .controls { display: none; }
-
-    @media (min-width: 560px) {
-      .viewer:not(.is-grid) .track {
-        border-radius: 18px;
-        box-shadow: 0 16px 40px rgba(31, 77, 58, 0.14);
-      }
-    }
-
-    @media (min-width: 800px) {
-      .viewer.is-grid .track {
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-      }
+    .viewer.is-grid .card {
+      position: relative !important;
+      width: 100% !important;
+      opacity: 1 !important;
+      transform: none !important;
+      visibility: visible !important;
     }
 
     .cta-wrap {
-      margin-top: 28px;
+      margin-top: 1.4rem;
       background: #fff;
       border-top: 1px solid rgba(184, 137, 43, 0.45);
     }
-
     .cta {
       max-width: 28rem;
       margin: 0 auto;
-      padding: 32px 20px 36px;
+      padding: 1.8rem 1.2rem 2rem;
       text-align: center;
     }
-
     .cta h2 {
-      margin: 0 0 16px;
+      margin: 0 0 0.9rem;
       font-family: var(--serif);
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       line-height: 1.45;
       color: var(--dark);
     }
-
     .btn-gospel,
     .btn-share {
       display: flex;
@@ -298,7 +515,7 @@
       justify-content: center;
       width: 100%;
       min-height: 52px;
-      padding: 12px 16px;
+      padding: 0.75rem 1rem;
       border-radius: 14px;
       font-family: inherit;
       font-size: 1.05rem;
@@ -306,18 +523,12 @@
       text-decoration: none;
       cursor: pointer;
     }
-
-    .btn-gospel {
-      background: var(--green);
-      color: #fff;
-      border: 0;
-    }
+    .btn-gospel { background: var(--green); color: #fff; border: 0; }
     .btn-gospel:hover { background: var(--dark); }
-
     .worship {
-      margin: 22px 0 12px;
+      margin: 1.15rem 0 0.65rem;
       font-family: var(--serif);
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 700;
       line-height: 1.5;
       color: var(--dark);
@@ -327,58 +538,48 @@
       display: block;
       width: 36px;
       height: 2px;
-      margin: 0 auto 14px;
+      margin: 0 auto 0.75rem;
       background: var(--gold);
     }
-
     .ask { margin: 0; }
-    .ask-link {
+    .ask a {
       color: var(--dark);
       font-weight: 600;
       text-underline-offset: 3px;
     }
-    .ask-link:hover { color: var(--green); }
-
     .btn-share {
-      margin-top: 18px;
+      margin-top: 1rem;
       background: transparent;
       color: var(--dark);
       border: 1.5px solid var(--blue);
     }
     .btn-share:hover { background: rgba(79, 155, 179, 0.12); }
-
-    .manual-copy {
-      margin: 14px 0 0;
-      text-align: left;
-    }
+    .manual-copy { margin: 0.8rem 0 0; text-align: left; }
     .manual-copy label {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: 0.25rem;
       font-size: 0.86rem;
       font-weight: 600;
     }
     .manual-copy input {
       width: 100%;
       min-height: 44px;
-      padding: 8px 10px;
+      padding: 0.5rem 0.65rem;
       border: 1px solid rgba(31, 77, 58, 0.28);
       border-radius: 10px;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       font-family: inherit;
       font-size: 0.92rem;
     }
 
     footer {
-      padding: 22px 20px 36px;
+      padding: 1.2rem 1.2rem 2rem;
       text-align: center;
       font-size: 0.92rem;
     }
-    footer p { margin: 0 0 6px; }
-    footer a {
-      color: var(--dark);
-      font-weight: 600;
-    }
+    footer p { margin: 0 0 0.35rem; }
+    footer a { color: var(--dark); font-weight: 600; }
 
     .sr-only {
       position: absolute;
@@ -410,9 +611,52 @@
     }
     .toast.is-on { opacity: 1; }
 
+    @media (min-width: 720px) {
+      .viewer.is-ready:not(.is-grid) .track {
+        border-radius: 18px;
+        box-shadow: 0 16px 40px rgba(31, 77, 58, 0.14);
+      }
+      .card { padding: 1.7rem 1.55rem 1.35rem; }
+      .cover { padding-top: 2.4rem; padding-bottom: 1.6rem; }
+    }
+
+    @media (min-width: 1100px) {
+      .qr-only {
+        display: block;
+        margin-top: 0.95rem;
+      }
+      .qr-only img {
+        display: block;
+        width: 104px;
+        height: 104px;
+        margin: 0 auto;
+        padding: 6px;
+        background: #fff;
+        border-radius: 12px;
+      }
+      .qrhint {
+        margin: 0.45rem 0 0;
+        font-size: 0.82rem;
+        opacity: 0.85;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .info-row { grid-template-columns: 1fr; }
+      .card { padding-right: 1rem; padding-left: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .viewer.is-enter { animation: rise 0.6s var(--ease); }
+      .viewer.is-ready:not(.is-grid) .track { transition: height 0.5s var(--ease); }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .track { scroll-behavior: auto; }
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
@@ -420,135 +664,171 @@
     }
 
     @media print {
-      .site-header, .controls, .skip, .view-toggle, .btn-share, .toast { display: none !important; }
-      .viewer-frame, .viewer.is-grid .viewer-frame { width: 100% !important; }
-      .track {
-        display: block !important;
-        overflow: visible !important;
-        scroll-snap-type: none !important;
+      .controls, .skip, .toast, .qr-only, .btn-share { display: none !important; }
+      .card {
+        position: static !important;
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+        break-inside: avoid;
       }
-      .slide { break-inside: avoid; margin: 0 0 12px; }
-      .cta-wrap { border-top: 0; }
+      .track { height: auto !important; overflow: visible !important; display: block !important; }
     }
   </style>
 </head>
 <body>
   <a class="skip" href="?src=christmas-web#cards">카드로 건너뛰기</a>
+  <h1 class="sr-only">성탄 복음 카드</h1>
 
-  <header class="site-header">
-    <a class="brand" href="https://happy1ch.github.io/?src=christmas-web">문경 행복한교회</a>
-    <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false" aria-controls="cards">전체 보기</button>
-  </header>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="star" viewBox="0 0 100 100">
+      <path d="M50 0 L57 43 L100 50 L57 57 L50 100 L43 57 L0 50 L43 43 Z" fill="#E3B447"/>
+      <path d="M50 22 L53 47 L78 50 L53 53 L50 78 L47 53 L22 50 L47 47 Z" fill="#F7F8EE" transform="rotate(45 50 50)"/>
+    </symbol>
+  </svg>
 
   <main>
-    <header class="intro">
-      <h1>성탄 복음 카드</h1>
-      <p class="lead">여덟 장이 한 이야기입니다. 좌우로 넘겨 보세요.</p>
-    </header>
+    <section class="viewer is-enter" id="viewer" aria-label="성탄 복음 카드">
+      <div
+        id="cards"
+        class="track"
+        tabindex="0"
+        role="region"
+        aria-roledescription="캐러셀"
+        aria-label="성탄 복음 카드. 좌우로 밀거나 화살표 키로 넘깁니다."
+      >
+        <article class="card dark cover" id="c1" aria-labelledby="t1">
+          <div class="frame"></div>
+          <div class="content">
+            <svg class="star" width="72" height="72" aria-hidden="true"><use href="#star"/></svg>
+            <p class="kicker">성탄 복음 이야기</p>
+            <h2 id="t1">왜 하나님은<br>아기로 오셨을까요?</h2>
+            <div class="rule"></div>
+            <p class="sub">성탄절에 담긴<br>가장 기쁜 소식</p>
+            <p class="publine">문경 행복한교회</p>
+          </div>
+          <div class="foot"><span class="wm">문경 행복한교회</span><span class="pg">1/8</span></div>
+        </article>
 
-    <section class="viewer" id="viewer">
-      <div class="viewer-frame">
-        <div
-          id="cards"
-          class="track"
-          tabindex="0"
-          role="region"
-          aria-roledescription="캐러셀"
-          aria-label="성탄 복음 카드. 좌우 화살표 키로 넘깁니다."
-        >
-          <figure class="slide">
-            <img
-              src="cards/card-1.webp"
-              width="1080"
-              height="1350"
-              alt="짙은 녹색 표지. 금색 별 아래 성탄 복음 이야기. 왜 하나님은 아기로 오셨을까요? 성탄절에 담긴 가장 기쁜 소식. 문경 행복한교회. 8장 중 1장."
-              fetchpriority="high"
-              decoding="sync"
-            />
-          </figure>
-          <figure class="slide">
-            <img
-              src="cards/card-2.webp"
-              width="1080"
-              height="1350"
-              alt="01 성탄의 질문. 성탄절은 누구의 생일일까요? 누가복음 2장 11절, 개역개정. 오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니 그는 그리스도 주시니라. 성경은 하늘의 하나님이 사람이 되어, 작은 아기로 우리를 찾아오셨다고 말합니다. 전능하신 하나님이 왜 그렇게 오셔야 했을까요? 문경 행복한교회. 8장 중 2장."
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <figure class="slide">
-            <img
-              src="cards/card-3.webp"
-              width="1080"
-              height="1350"
-              alt="02 하나님. 우리를 지으신 하나님. 창세기 1장 1절, 개역개정. 태초에 하나님이 천지를 창조하시니라. 이 세상은 우연히 생겨난 것이 아닙니다. 하늘과 땅, 바다와 들꽃, 그리고 우리 한 사람 한 사람을 하나님이 지으셨습니다. 그래서 사람은 아무리 많은 것을 가져도 마음 한구석이 비어 있음을 느낍니다. 그 빈자리는 우리를 지으신 분을 위한 자리이기 때문입니다. 문경 행복한교회. 8장 중 3장."
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <figure class="slide">
-            <img
-              src="cards/card-4.webp"
-              width="1080"
-              height="1350"
-              alt="03 죄. 우리는 하나님을 떠났습니다. 성경은 이것을 죄라고 부릅니다. 죄는 우리를 지으신 하나님께 등을 돌리고 그분의 뜻을 거절한 것입니다. 로마서 3장 23절, 개역개정. 모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니. 그렇다면 우리에게는 희망이 없는 걸까요? 바로 여기서 성탄의 소식이 시작됩니다. 문경 행복한교회. 8장 중 4장."
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <figure class="slide">
-            <img
-              src="cards/card-5.webp"
-              width="1080"
-              height="1350"
-              alt="04 그리스도. 하나님이 사람이 되어 오셨습니다. 요한복음 1장 14절, 개역개정. 말씀이 육신이 되어 우리 가운데 거하시매 우리가 그의 영광을 보니 아버지의 독생자의 영광이요 은혜와 진리가 충만하더라. 우리가 하나님께 갈 수 없었기에, 하나님이 우리에게 오셨습니다. 이것이 성탄절입니다. 하나님이 아기로 오신 이유, 그것은 죄인을 구원하시기 위해서였습니다. 문경 행복한교회. 8장 중 5장."
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <figure class="slide">
-            <img
-              src="cards/card-6.webp"
-              width="1080"
-              height="1350"
-              alt="05 응답. 선물은 받는 것입니다. 에베소서 2장 8절, 개역개정. 너희는 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니 이것은 너희에게서 난 것이 아니요 하나님의 선물이라. 구원은 오직 예수님이 하신 일 때문에 값없이 주시는 선물, 곧 은혜입니다. 이 선물은 회개와 믿음으로 받습니다. 마음을 담은 기도. 하나님, 저는 하나님을 떠나 제 마음대로 살았습니다. 제 죄를 용서해 주세요. 예수님이 저를 위해 죽으시고 다시 살아나셨음을 믿습니다. 이제 예수님을 따라 살고 싶습니다. 예수님의 이름으로 기도합니다. 아멘. 문경 행복한교회. 8장 중 6장."
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <figure class="slide">
-            <img
-              src="cards/card-7.webp"
-              width="1080"
-              height="1350"
-              alt="06 다음 걸음. 함께 걸어요. 하나, 성탄 예배에 오세요. 둘, 요한복음을 읽어 보세요. 문경 행복한교회. 성탄 예배 12월 25일 금요일 오전 11시. 주일 예배 오전 11시, 오후 1시 30분. 주소 경북 문경시 신흥시장길 23-4 2층. 문의 카카오톡 채널 문경 행복한교회, 검색 아이디 happy1ch. 8장 중 7장."
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <figure class="slide">
-            <img
-              src="cards/card-8.webp"
-              width="1080"
-              height="1350"
-              alt="짙은 녹색 마무리 카드. 금색 별. 1분 복음 이야기를 휴대폰으로 읽어 보세요. 성탄 예배 12월 25일 금요일 오전 11시. 복음 페이지로 가는 QR코드. QR을 찍거나 아래 주소로 들어오세요. happy1ch.github.io/gospel. 문의, 카카오톡 채널 문경 행복한교회, 검색 아이디 happy1ch. 기쁜 성탄을 축하합니다. 성경 인용, 성경전서 개역개정판, 대한성서공회. 문경 행복한교회. 8장 중 8장."
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-        </div>
+        <article class="card numbered" id="c2" aria-labelledby="t2">
+          <div class="content">
+            <p class="label">01 · 성탄의 질문</p>
+            <h2 id="t2">성탄절은 누구의<br>생일일까요?</h2>
+            <div class="rule"></div>
+            <div class="verse"><q>오늘 다윗의 동네에 너희를 위하여<br>구주가 나셨으니 그는 그리스도 주시니라</q><cite>누가복음 2:11 · 개역개정</cite></div>
+            <p class="body">성경은 하늘의 하나님이 사람이 되어,<br>작은 아기로 우리를 찾아오셨다고 말합니다.</p>
+            <p class="body">전능하신 하나님이 왜 그렇게 오셔야 했을까요?</p>
+          </div>
+          <div class="foot"><span class="wm">문경 행복한교회</span><span class="pg">2/8</span></div>
+        </article>
 
-        <div class="controls" role="group" aria-label="카드 이동">
-          <button type="button" class="nav-btn" id="prevBtn" aria-label="이전 카드">이전</button>
-          <p class="indicator">
-            <span id="count" aria-hidden="true">1/8</span>
-            <span id="countLabel" class="sr-only" aria-live="polite" aria-atomic="true">첫 번째 카드, 전체 여덟 장. 왜 하나님은 아기로 오셨을까요?</span>
-          </p>
-          <button type="button" class="nav-btn" id="nextBtn" aria-label="다음 카드">다음</button>
-        </div>
-        <noscript>
-          <p class="noscript">이전·다음 버튼을 쓰려면 자바스크립트가 필요합니다. 카드는 좌우로 밀어 넘길 수 있습니다.</p>
-        </noscript>
+        <article class="card numbered" id="c3" aria-labelledby="t3">
+          <div class="content">
+            <p class="label">02 · 하나님</p>
+            <h2 id="t3">우리를 지으신<br>하나님</h2>
+            <div class="rule"></div>
+            <div class="verse"><q>태초에 하나님이 천지를 창조하시니라</q><cite>창세기 1:1 · 개역개정</cite></div>
+            <p class="body">이 세상은 우연히 생겨난 것이 아닙니다.<br>하늘과 땅, 바다와 들꽃, 그리고<br>우리 한 사람 한 사람을 하나님이 지으셨습니다.</p>
+            <p class="body">그래서 사람은 아무리 많은 것을 가져도<br>마음 한구석이 비어 있음을 느낍니다.<br>그 빈자리는<br>우리를 지으신 분을 위한 자리이기 때문입니다.</p>
+          </div>
+          <div class="foot"><span class="wm">문경 행복한교회</span><span class="pg">3/8</span></div>
+        </article>
+
+        <article class="card numbered" id="c4" aria-labelledby="t4">
+          <div class="content">
+            <p class="label">03 · 죄</p>
+            <h2 id="t4">우리는 하나님을<br>떠났습니다</h2>
+            <div class="rule"></div>
+            <p class="body">성경은 이것을 ‘죄’라고 부릅니다.<br>죄는 우리를 지으신 하나님께<br>등을 돌리고 그분의 뜻을 거절한 것입니다.</p>
+            <div class="verse"><q>모든 사람이 죄를 범하였으매<br>하나님의 영광에 이르지 못하더니</q><cite>로마서 3:23 · 개역개정</cite></div>
+            <p class="body">그렇다면 우리에게는 희망이 없는 걸까요?<br>바로 여기서 성탄의 소식이 시작됩니다.</p>
+          </div>
+          <div class="foot"><span class="wm">문경 행복한교회</span><span class="pg">4/8</span></div>
+        </article>
+
+        <article class="card numbered tight5" id="c5" aria-labelledby="t5">
+          <div class="content">
+            <p class="label">04 · 그리스도</p>
+            <h2 id="t5">하나님이 사람이 되어<br>오셨습니다</h2>
+            <div class="rule"></div>
+            <div class="verse"><q>말씀이 육신이 되어 우리 가운데 거하시매<br>우리가 그의 영광을 보니<br>아버지의 독생자의 영광이요<br>은혜와 진리가 충만하더라</q><cite>요한복음 1:14 · 개역개정</cite></div>
+            <p class="body">우리가 하나님께 갈 수 없었기에,<br>하나님이 우리에게 오셨습니다.<br>이것이 성탄절입니다.</p>
+            <p class="body">하나님이 아기로 오신 이유,<br>그것은 죄인을 구원하시기 위해서였습니다.</p>
+          </div>
+          <div class="foot"><span class="wm">문경 행복한교회</span><span class="pg">5/8</span></div>
+        </article>
+
+        <article class="card compact numbered" id="c6" aria-labelledby="t6">
+          <div class="content">
+            <p class="label">05 · 응답</p>
+            <h2 id="t6">선물은 받는 것입니다</h2>
+            <div class="rule"></div>
+            <div class="verse"><q>너희는 그 은혜에 의하여 믿음으로 말미암아<br>구원을 받았으니<br>이것은 너희에게서 난 것이 아니요<br>하나님의 선물이라</q><cite>에베소서 2:8 · 개역개정</cite></div>
+            <p class="body">구원은 오직 예수님이 하신 일 때문에 값없이 주시는 선물,<br>곧 은혜입니다.<br>이 선물은 회개와 믿음으로 받습니다.</p>
+            <div class="prayer">
+              <h3>마음을 담은 기도</h3>
+              <p>“하나님, 저는 하나님을 떠나<br>제 마음대로 살았습니다. 제 죄를 용서해 주세요.<br>예수님이 저를 위해 죽으시고<br>다시 살아나셨음을 믿습니다.<br>이제 예수님을 따라 살고 싶습니다.<br>예수님의 이름으로 기도합니다. 아멘.”</p>
+            </div>
+          </div>
+          <div class="foot"><span class="wm">문경 행복한교회</span><span class="pg">6/8</span></div>
+        </article>
+
+        <article class="card numbered" id="c7" aria-labelledby="t7">
+          <div class="content">
+            <p class="label">06 · 다음 걸음</p>
+            <h2 id="t7">함께 걸어가요</h2>
+            <div class="rule"></div>
+            <ol class="steps">
+              <li><span class="n" aria-hidden="true">1</span>성탄 예배에 오세요</li>
+              <li><span class="n" aria-hidden="true">2</span>요한복음을 읽어 보세요</li>
+            </ol>
+            <div class="info">
+              <h3>문경 행복한교회</h3>
+              <dl>
+                <div class="info-row"><dt>성탄 예배</dt><dd>12월 25일(금) 오전 11시</dd></div>
+                <div class="info-row"><dt>주일 예배</dt><dd>오전 11시 · 오후 1시 30분</dd></div>
+                <div class="info-row"><dt>주소</dt><dd>경북 문경시 신흥시장길 23-4 2층</dd></div>
+                <div class="info-row"><dt>문의</dt><dd><a href="https://pf.kakao.com/_xlJrxmX?src=christmas-web">카카오톡 채널 「문경 행복한교회」<span class="id">(검색 아이디: happy1ch)</span></a></dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="foot"><span class="wm">문경 행복한교회</span><span class="pg">7/8</span></div>
+        </article>
+
+        <article class="card dark last" id="c8" aria-labelledby="t8">
+          <div class="frame"></div>
+          <div class="content">
+            <svg class="star" width="40" height="40" aria-hidden="true"><use href="#star"/></svg>
+            <h2 id="t8">1분 복음 이야기를<br>휴대폰으로 읽어 보세요</h2>
+            <p class="invite">성탄 예배 <b>12월 25일(금) 오전 11시</b></p>
+            <a class="card-btn" href="https://happy1ch.github.io/gospel/?src=christmas-web">1분 복음 이야기 읽기</a>
+            <div class="qr-only">
+              <a href="https://happy1ch.github.io/gospel/?src=christmas-web">
+                <img src="cards/gospel-qr.svg" width="104" height="104" alt="1분 복음 이야기 QR" />
+              </a>
+              <p class="qrhint">QR을 찍거나 아래 주소로 들어오세요</p>
+            </div>
+            <p class="url"><a href="https://happy1ch.github.io/gospel/?src=christmas-web">happy1ch.github.io/gospel</a></p>
+            <p class="contact"><a href="https://pf.kakao.com/_xlJrxmX?src=christmas-web">문의 · 카카오톡 채널 「문경 행복한교회」<br>(검색 아이디: happy1ch)</a></p>
+            <p class="greet">기쁜 성탄을 축하합니다</p>
+            <p class="credit2">성경 인용: 성경전서 개역개정판 © 대한성서공회</p>
+          </div>
+          <div class="foot"><span class="wm">문경 행복한교회</span><span class="pg">8/8</span></div>
+        </article>
+      </div>
+
+      <div class="controls" role="group" aria-label="카드 이동">
+        <button type="button" class="arrow" id="prevBtn" aria-label="이전 카드">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="indicator">
+          <span id="count" aria-hidden="true">1/8</span>
+          <span id="countLabel" class="sr-only" aria-live="polite" aria-atomic="true">첫 번째 카드, 전체 여덟 장. 왜 하나님은 아기로 오셨을까요?</span>
+        </p>
+        <button type="button" class="arrow" id="nextBtn" aria-label="다음 카드">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="view-toggle" id="viewToggle" aria-pressed="false" aria-controls="cards">전체</button>
       </div>
     </section>
 
@@ -558,7 +838,7 @@
         <a class="btn-gospel" href="https://happy1ch.github.io/gospel/?src=christmas-web">1분 복음 이야기 읽기</a>
         <p class="worship">성탄 예배 12월 25일(금) 오전 11시</p>
         <p class="ask">
-          <a class="ask-link" href="https://pf.kakao.com/_xlJrxmX?src=christmas-web" target="_blank" rel="noopener noreferrer">문의: 카카오톡 채널 「문경 행복한교회」 (검색 아이디: happy1ch)</a>
+          <a href="https://pf.kakao.com/_xlJrxmX?src=christmas-web">문의: 카카오톡 채널 「문경 행복한교회」 (검색 아이디: happy1ch)</a>
         </p>
         <button type="button" class="btn-share" id="shareBtn">공유하기</button>
         <p id="manualCopy" class="manual-copy" hidden>
@@ -571,7 +851,7 @@
 
   <footer>
     <p>대한예수교장로회(고신) 문경 행복한교회</p>
-    <p class="fine">성경 인용 · 『성경전서 개역개정판』 대한성서공회</p>
+    <p>성경 인용 · 『성경전서 개역개정판』 대한성서공회</p>
     <p><a href="https://happy1ch.github.io/?src=christmas-web">교회 홈페이지</a></p>
   </footer>
 
@@ -587,14 +867,13 @@
         '우리는 하나님을 떠났습니다',
         '하나님이 사람이 되어 오셨습니다',
         '선물은 받는 것입니다',
-        '함께 걸어요',
+        '함께 걸어가요',
         '1분 복음 이야기를 휴대폰으로 읽어 보세요'
       ];
       var ordinals = ['첫', '두', '세', '네', '다섯', '여섯', '일곱', '여덟'];
-
       var viewer = document.getElementById('viewer');
-      var cards = document.getElementById('cards');
-      var slides = Array.prototype.slice.call(cards.querySelectorAll('.slide'));
+      var track = document.getElementById('cards');
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.card'));
       var prevBtn = document.getElementById('prevBtn');
       var nextBtn = document.getElementById('nextBtn');
       var count = document.getElementById('count');
@@ -602,78 +881,131 @@
       var viewToggle = document.getElementById('viewToggle');
       var shareBtn = document.getElementById('shareBtn');
       var toast = document.getElementById('toast');
-      var lead = document.querySelector('.lead');
       var manualCopy = document.getElementById('manualCopy');
       var shareUrl = document.getElementById('shareUrl');
       var index = 0;
       var grid = false;
-      var scrollTimer = 0;
-      var toastTimer = 0;
+      var booted = false;
+      var drag = null;
+      var reduceMq = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-      function motion() {
-        return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      function reduced() { return reduceMq.matches; }
+
+      function pose(el, x, scale, opacity, animate) {
+        el.style.transition = (!animate || reduced())
+          ? 'none'
+          : 'transform .52s cubic-bezier(.22,.8,.28,1), opacity .46s ease';
+        el.style.transform = 'translate3d(' + x + '%,0,0) scale(' + scale + ')';
+        el.style.opacity = String(opacity);
+        el.style.zIndex = Math.abs(x) < 0.5 ? '2' : '1';
       }
 
-      function warm(i) {
-        if (i < 0 || i >= slides.length) return;
-        var img = slides[i].querySelector('img');
-        if (img && img.getAttribute('loading') === 'lazy') img.setAttribute('loading', 'eager');
+      function mark(i) {
+        slides.forEach(function (el, n) {
+          var on = grid || n === i;
+          el.setAttribute('aria-hidden', on ? 'false' : 'true');
+          if (on) el.removeAttribute('inert');
+          else el.setAttribute('inert', '');
+          if (n === i) el.setAttribute('data-current', 'true');
+          else el.removeAttribute('data-current');
+        });
       }
 
-      function setIndex(i) {
-        index = i;
-        count.textContent = (i + 1) + '/' + slides.length;
-        countLabel.textContent = ordinals[i] + ' 번째 카드, 전체 여덟 장. ' + titles[i];
-        prevBtn.setAttribute('aria-disabled', i === 0 ? 'true' : 'false');
-        nextBtn.setAttribute('aria-disabled', i === slides.length - 1 ? 'true' : 'false');
-        for (var n = 0; n < slides.length; n++) {
-          if (grid || n === i) slides[n].setAttribute('aria-hidden', 'false');
-          else slides[n].setAttribute('aria-hidden', 'true');
+      function syncHeight() {
+        if (grid) {
+          track.style.height = 'auto';
+          return;
         }
-        warm(i + 1);
+        track.style.height = slides[index].offsetHeight + 'px';
       }
 
-      function leftOf(i) {
-        var slideBox = slides[i].getBoundingClientRect();
-        var trackBox = cards.getBoundingClientRect();
-        return slideBox.left - trackBox.left + cards.scrollLeft;
+      function chrome() {
+        count.textContent = (index + 1) + '/8';
+        if (booted) {
+          countLabel.textContent = ordinals[index] + ' 번째 카드, 전체 여덟 장. ' + titles[index];
+        }
+        booted = true;
+        prevBtn.setAttribute('aria-disabled', index === 0 ? 'true' : 'false');
+        nextBtn.setAttribute('aria-disabled', index === slides.length - 1 ? 'true' : 'false');
       }
 
-      function goTo(i, behavior) {
-        if (grid) return;
-        var next = i;
-        if (next < 0) next = 0;
-        if (next > slides.length - 1) next = slides.length - 1;
-        setIndex(next);
-        cards.scrollTo({ left: leftOf(next), behavior: behavior || motion() });
+      function show(i, animate) {
+        index = i;
+        slides.forEach(function (el, n) {
+          var d = n - i;
+          if (d === 0) pose(el, 0, 1, 1, animate);
+          else pose(el, d < 0 ? -108 : 108, 0.96, 0, animate);
+        });
+        mark(i);
+        chrome();
+        syncHeight();
       }
 
-      function indexFromScroll() {
-        var w = cards.clientWidth || 1;
-        var i = Math.round(cards.scrollLeft / w);
-        if (i < 0) return 0;
-        if (i > slides.length - 1) return slides.length - 1;
-        return i;
+      function go(to) {
+        if (grid) return false;
+        if (to < 0 || to >= slides.length || to === index) return false;
+        var from = index;
+        var dir = to > from ? 1 : -1;
+        if (reduced()) {
+          show(to, false);
+          return true;
+        }
+        pose(slides[to], dir * 108, 0.96, 0, false);
+        void slides[to].offsetWidth;
+        index = to;
+        slides.forEach(function (el, n) {
+          if (n === from) pose(el, dir * -108, 0.96, 0, true);
+          else if (n === to) pose(el, 0, 1, 1, true);
+          else pose(el, n < to ? -108 : 108, 0.96, 0, false);
+        });
+        mark(to);
+        chrome();
+        syncHeight();
+        return true;
       }
 
-      function step(delta) {
-        if (grid) return;
-        if (delta < 0 && prevBtn.getAttribute('aria-disabled') === 'true') return;
-        if (delta > 0 && nextBtn.getAttribute('aria-disabled') === 'true') return;
-        goTo(index + delta);
+      prevBtn.addEventListener('click', function () { go(index - 1); });
+      nextBtn.addEventListener('click', function () { go(index + 1); });
+
+      track.addEventListener('pointerdown', function (e) {
+        if (grid || e.button > 0) return;
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, lock: '' };
+      });
+
+      track.addEventListener('pointermove', function (e) {
+        if (!drag || e.pointerId !== drag.id) return;
+        var dx = e.clientX - drag.x;
+        var dy = e.clientY - drag.y;
+        if (!drag.lock) {
+          if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+          drag.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+        }
+        if (drag.lock !== 'x') return;
+        drag.dx = dx;
+        if (reduced()) return;
+        var w = track.clientWidth || 1;
+        var pct = dx / w * 100;
+        if ((index === 0 && pct > 0) || (index === slides.length - 1 && pct < 0)) pct *= 0.28;
+        pose(slides[index], pct, 1, 1, false);
+        var nb = pct < 0 ? index + 1 : index - 1;
+        if (nb >= 0 && nb < slides.length) {
+          pose(slides[nb], (pct < 0 ? 100 : -100) + pct, 1, 1, false);
+        }
+      });
+
+      function endDrag(e) {
+        if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+        var dx = drag.dx;
+        var locked = drag.lock;
+        drag = null;
+        if (locked !== 'x') return;
+        var w = track.clientWidth || 1;
+        var moved = Math.abs(dx) > Math.min(72, w * 0.18) && go(index + (dx < 0 ? 1 : -1));
+        if (!moved) show(index, true);
       }
 
-      prevBtn.addEventListener('click', function () { step(-1); });
-      nextBtn.addEventListener('click', function () { step(1); });
-
-      cards.addEventListener('scroll', function () {
-        if (grid) return;
-        window.clearTimeout(scrollTimer);
-        scrollTimer = window.setTimeout(function () {
-          var i = indexFromScroll();
-          if (i !== index) setIndex(i);
-        }, 120);
-      }, { passive: true });
+      window.addEventListener('pointerup', endDrag);
+      window.addEventListener('pointercancel', endDrag);
 
       document.addEventListener('keydown', function (e) {
         if (grid) return;
@@ -681,64 +1013,54 @@
         var tag = e.target && e.target.tagName;
         if (tag === 'INPUT' || tag === 'TEXTAREA') return;
         if (e.target && e.target.isContentEditable) return;
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          step(1);
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          step(-1);
-        } else if (e.key === 'Home') {
-          e.preventDefault();
-          goTo(0);
-        } else if (e.key === 'End') {
-          e.preventDefault();
-          goTo(slides.length - 1);
-        }
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); go(0); }
+        else if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
       });
 
       function setGrid(on) {
         grid = on;
         viewer.classList.toggle('is-grid', grid);
         viewToggle.setAttribute('aria-pressed', grid ? 'true' : 'false');
-        viewToggle.textContent = grid ? '한 장씩 보기' : '전체 보기';
-        lead.textContent = grid
-          ? '여덟 장을 순서대로 모았습니다.'
-          : '여덟 장이 한 이야기입니다. 좌우로 넘겨 보세요.';
-        cards.setAttribute('aria-roledescription', grid ? '목록' : '캐러셀');
+        viewToggle.textContent = grid ? '한 장씩' : '전체';
+        viewToggle.setAttribute('aria-label', grid ? '한 장씩 보기' : '전체 카드 보기');
+        track.setAttribute('aria-roledescription', grid ? '목록' : '캐러셀');
         if (grid) {
-          cards.scrollTo({ left: 0, behavior: 'auto' });
-          setIndex(index);
+          slides.forEach(function (el) {
+            el.style.transition = 'none';
+            el.style.transform = 'none';
+            el.style.opacity = '1';
+            el.removeAttribute('inert');
+            el.setAttribute('aria-hidden', 'false');
+          });
+          track.style.height = 'auto';
           return;
         }
-        window.requestAnimationFrame(function () {
-          window.requestAnimationFrame(function () {
-            goTo(index, 'auto');
-          });
-        });
+        show(index, false);
       }
 
-      viewToggle.addEventListener('click', function () {
-        setGrid(!grid);
-      });
+      viewToggle.addEventListener('click', function () { setGrid(!grid); });
 
       var resizeTimer = 0;
       window.addEventListener('resize', function () {
-        if (grid) return;
         window.clearTimeout(resizeTimer);
-        resizeTimer = window.setTimeout(function () {
-          goTo(index, 'auto');
-        }, 120);
+        resizeTimer = window.setTimeout(syncHeight, 80);
       });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(syncHeight);
+      }
 
+      viewer.classList.add('is-ready');
+      show(0, false);
+
+      var toastTimer = 0;
       function showToast(message) {
         toast.textContent = message;
         toast.classList.add('is-on');
         window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(function () {
-          toast.classList.remove('is-on');
-        }, 2400);
+        toastTimer = window.setTimeout(function () { toast.classList.remove('is-on'); }, 2400);
       }
-
       function fallbackCopy(text) {
         var input = document.createElement('textarea');
         input.value = text;
@@ -752,9 +1074,8 @@
         document.body.removeChild(input);
         return ok;
       }
-
       function copyLink() {
-        var done = function (ok) {
+        function done(ok) {
           if (ok) {
             manualCopy.hidden = true;
             showToast('링크를 복사했습니다.');
@@ -764,18 +1085,15 @@
           shareUrl.focus();
           shareUrl.select();
           showToast('아래 주소를 길게 눌러 복사해 주세요.');
-        };
+        }
         if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(SHARE_URL).then(function () {
-            done(true);
-          }).catch(function () {
+          navigator.clipboard.writeText(SHARE_URL).then(function () { done(true); }).catch(function () {
             done(fallbackCopy(SHARE_URL));
           });
           return;
         }
         done(fallbackCopy(SHARE_URL));
       }
-
       shareBtn.addEventListener('click', function () {
         var data = {
           title: '성탄 복음 카드 | 문경 행복한교회',
@@ -791,9 +1109,6 @@
         }
         copyLink();
       });
-
-      setIndex(0);
-      warm(1);
     })();
   </script>
 </body>
