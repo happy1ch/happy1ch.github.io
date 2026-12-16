@@ -56,6 +56,7 @@
 | `/images/` | 이미지·OG 카드·QR | 자산 |
 | `/sitemap.xml` | 검색엔진용 페이지 목록 | 자산 (2026-12-16 신규) |
 | `/robots.txt` | 검색 로봇 수집 규칙 | 자산 (2026-12-16 신규) |
+| `/86704d1e59ad70c89986dec15762a2e4.txt` | IndexNow 소유 확인 키 파일(네이버·빙 즉시 통보용) | 자산 (2026-12-16 신규) |
 
 배포: `main` 브랜치에 푸시하면 GitHub Actions(`.github/workflows/deploy.yml`)가 GitHub Pages로 자동 배포합니다. 설교 영상은 같은 워크플로가 주일·수요 스케줄에 맞춰 자동으로 최신화합니다.
 
