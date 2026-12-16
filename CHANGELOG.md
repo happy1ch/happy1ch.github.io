@@ -3,7 +3,7 @@
 `happy1ch/happy1ch.github.io` 저장소의 **모든 수정 기록을 한 파일에 모은 단일 이력표**입니다.
 누가 · 어디를 · 무엇 때문에 고쳤는지 이 표 하나로 확인합니다.
 
-- 공개 주소: <https://happy1ch.github.io/>
+- 공개 주소: <https://happych.org/> (옛 주소 <https://happy1ch.github.io/>는 301로 자동 연결)
 - 저장소: <https://github.com/happy1ch/happy1ch.github.io>
 - 이 파일을 관리하는 주체: **피클(Happy Choi)** — 목사님의 AI 비서
 
@@ -63,6 +63,7 @@
 
 | 날짜 | 수정자 | 위치 | 무엇을 했나 | 커밋 |
 |---|---|---|---|---|
+| 2026-12-16 | 피클(Happy Choi) | 전체 11개 HTML | **대표 주소를 `happych.org`로 통일** — `index.html`·`about.html`·`pastor.html`·`gallery.html`·`gospel/`·`gospel/newcomer.html`·`christmas/`·`guide/`·`sp6.html`·`30years-pastors.html`·`voice-lab/`의 `canonical`·`og:url`·`og:image`·`og:image:secure_url`·`twitter:image`를 `https://happych.org/...`로 변경. 페이지 안의 교회 홈·내부 링크, 공유 링크(`SHARE_URL`·복사용 주소)·음성 진단 공유 문구도 같은 주소로 맞춤. QR 이미지에 인쇄된 옛 주소 안내 문구(alt)와 옛 이력 기록은 그대로 둠 | 이 커밋 |
 | 2026-12-11 | 외부 AI(Cursor·Grok) | `christmas/` | 성탄 복음 카드 8장 웹 페이지 추가. 휴대폰은 한 장씩 넘기기(스와이프·이전/다음·1/8·키보드 화살표), 넓은 화면은 가운데 보기, 전체 카드 보기. 아래 1분 복음(`?src=christmas-web`)·성탄 예배·카카오톡 채널·공유. 카드는 무손실 WebP. 기존 페이지는 수정하지 않음 | 이 커밋 |
 | 2026-12-11 | 피클(Happy Choi) | `gospel/index.html` | **전도지 v2 라이브 승격** — `draft.html` v2 본문을 `index.html`에 반영, 검색 차단(`noindex`) 태그 제거, OG·canonical을 `https://happy1ch.github.io/gospel/`로 정합, 카카오톡 채널 버튼·방문 추적(`gospelTrack`, ?src= 유입) 적용. 승격 후 중복 초안 파일 `draft.html` 삭제(이력은 커밋에 보존) | 이 커밋 |
 | 2026-12-10 | 피클(Happy Choi) | `gospel/draft.html`·`gospel/newcomer.html` | 교회 연결 영역에 카카오톡 채널 버튼·안내 문구 추가(모바일 390px·인쇄 7쪽 유지 확인) | 이 커밋 |
