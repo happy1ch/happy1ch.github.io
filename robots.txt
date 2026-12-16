@@ -1,0 +1,15 @@
+# https://happych.org/ — 문경 행복한교회 공개 홈페이지
+# 검색 로봇 안내 (Google·네이버·다음 등 공통)
+
+User-agent: *
+Allow: /
+
+# 내부·개인용 경로 — 검색 결과에 노출하지 않습니다.
+# /54th/        : 고려신학대학원 54회 동기회 가이드북(회의록·회비 장부·회원 주소록) — 동기에게 링크로만 공유
+# /passport/    : 여권 사진 편집 도구
+# /my homepage/ : 옛 링크트리 시안(개인 사진 포함)
+Disallow: /54th/
+Disallow: /passport/
+Disallow: /my%20homepage/
+
+Sitemap: https://happych.org/sitemap.xml
