@@ -43,7 +43,7 @@
 | `/gallery.html` | 교회 사진 | 공개 |
 | `/gospel/` | 디지털 복음 전도지(길거리용) | 공개 · QR 배포용 |
 | `/gospel/newcomer.html` | 새가족·방문자용 심층 복음 안내 | 공개 |
-| `/christmas/` | 성탄 복음 카드 8장 | 공개 · 웹에서 한 장씩 보기 |
+| `/christmas/` | 성탄 복음 카드 8장 | 공개 · 글자 카드, 한 장씩 보기 |
 | `/guide/` | 목회자 AI 따라하기 가이드 허브 | 공개 |
 | `/54th/` | 고려신학대학원 54회 동기회 가이드북 | 공개 |
 | `/sp6.html` | 커즈와일 SP6 반주 사운드 가이드 | 공개 |
@@ -66,8 +66,10 @@
 
 | 날짜 | 수정자 | 위치 | 무엇을 했나 | 커밋 |
 |---|---|---|---|---|
+| 2026-12-18 | 외부 AI(Cursor·Grok) | `christmas/` | 글자 카드 v2를 `main`과 합침. 링크·OG·공유 주소를 `happych.org`로 맞춤(`?src=christmas-web` 유지). 누가복음 2:11을 개역개정 그대로 「곧 그리스도 주시니라」로 고침 | 이 커밋 |
 | 2026-12-16 | 피클(Happy Choi) | `sitemap.xml`·`robots.txt` 신규, 나머지 HTML | **검색엔진 등록 기반 마련** — ① 공개 14쪽을 담은 `sitemap.xml` 신규(대표 주소 `happych.org` 기준, `lastmod`·`changefreq`·`priority` 포함) ② `robots.txt` 신규 — 전체 허용 + `Sitemap:` 한 줄, `/54th/`(동기회 회의록·회비 장부·회원 주소록)·`/passport/`·`/my homepage/`(개인 사진)만 검색 차단 ③ `sp6.html`·`30years-pastors.html`·`voice-lab/`·`obs-overlay.html`·`shorts.html`·`privacy.html`에 `canonical`·`og:url` 추가 ④ `index.html`에 교회 구조화 데이터(JSON-LD, `Church`) 추가 | 이 커밋 |
 | 2026-12-16 | 피클(Happy Choi) | 전체 11개 HTML | **대표 주소를 `happych.org`로 통일** — `index.html`·`about.html`·`pastor.html`·`gallery.html`·`gospel/`·`gospel/newcomer.html`·`christmas/`·`guide/`·`sp6.html`·`30years-pastors.html`·`voice-lab/`의 `canonical`·`og:url`·`og:image`·`og:image:secure_url`·`twitter:image`를 `https://happych.org/...`로 변경. 페이지 안의 교회 홈·내부 링크, 공유 링크(`SHARE_URL`·복사용 주소)·음성 진단 공유 문구도 같은 주소로 맞춤. QR 이미지에 인쇄된 옛 주소 안내 문구(alt)와 옛 이력 기록은 그대로 둠 | 이 커밋 |
+| 2026-12-11 | 외부 AI(Cursor·Grok) | `christmas/` | 성탄 카드 v2 — 그림 대신 HTML 글자 카드. 너비에 맞춰 다시 흐르고, 넘길 때 방향에 맞춰 슬라이드. 위 안내 문구를 빼고 화살표와 1/8만 둠. 8번은 QR 대신 복음 버튼(`?src=christmas-web`), 넓은 화면에서만 작은 QR. WebP 카드 그림 삭제(OG jpg는 유지) | 이 커밋 |
 | 2026-12-11 | 외부 AI(Cursor·Grok) | `christmas/` | 성탄 복음 카드 8장 웹 페이지 추가. 휴대폰은 한 장씩 넘기기(스와이프·이전/다음·1/8·키보드 화살표), 넓은 화면은 가운데 보기, 전체 카드 보기. 아래 1분 복음(`?src=christmas-web`)·성탄 예배·카카오톡 채널·공유. 카드는 무손실 WebP. 기존 페이지는 수정하지 않음 | 이 커밋 |
 | 2026-12-11 | 피클(Happy Choi) | `gospel/index.html` | **전도지 v2 라이브 승격** — `draft.html` v2 본문을 `index.html`에 반영, 검색 차단(`noindex`) 태그 제거, OG·canonical을 `https://happy1ch.github.io/gospel/`로 정합, 카카오톡 채널 버튼·방문 추적(`gospelTrack`, ?src= 유입) 적용. 승격 후 중복 초안 파일 `draft.html` 삭제(이력은 커밋에 보존) | 이 커밋 |
 | 2026-12-10 | 피클(Happy Choi) | `gospel/draft.html`·`gospel/newcomer.html` | 교회 연결 영역에 카카오톡 채널 버튼·안내 문구 추가(모바일 390px·인쇄 7쪽 유지 확인) | 이 커밋 |
