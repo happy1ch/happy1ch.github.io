@@ -66,6 +66,7 @@
 
 | 날짜 | 수정자 | 위치 | 무엇을 했나 | 커밋 |
 |---|---|---|---|---|
+| 2026-12-20 | 피클(Happy Choi) | `index.html` · `.github/workflows/deploy.yml` | **설교 영상 선별 개선 — 라이브·요약본 중복 시 요약본 우선** — 제목 키(`korean_key`)에서 `[라이브]` 등 대괄호 태그를 빼고 한글 앞 5글자로 묶으며, 같은 설교(제목 키가 같거나 · 같은 날 같은 예배 시간대이거나 · 같은 날 같은 성경 본문(책·장)이고 한쪽이 라이브·한쪽이 편집본)에 요약(편집)본이 있으면 `[라이브]`는 내리고 요약본만 남김(라이브만 있으면 라이브 유지). 최종 목록은 날짜 내림차순 정렬, 1번째를 `#sermon-iframe` 대표 영상으로. 현재 `index.html` 카드에서 12-16 수요 `[라이브]`(`-fuov8ePXSM`)를 빼고 요약본(`wf7ifeK1Gyw`)만 남긴 뒤 12-13 주일오전(`dRC7Y9FEKTM`)을 채워 반영. `deploy.yml` 수정본은 `downloads/deploy.yml`로 준비(목사님 GitHub 업로드 대기) | 이 커밋 |
 | 2026-12-20 | 피클(Happy Choi) | `.github/workflows/deploy.yml` | **유튜브 RSS 503 대비 폴백 추가** — RSS(`videos.xml`)에 `<yt:videoId>`가 없으면 `@happy1ch/streams`·`/videos` 페이지의 `ytInitialData`에서 최근 설교를 수집(제목 날짜 → 상대 시간 → `publishDate` 순으로 날짜 판정, 라이브 우선, 한글 5글자 중복 제거). 목사님 GitHub 업로드로 반영 후 수동 실행(`workflow_dispatch`, 실행 50598308847)에서 `Update sermon video`·`Deploy to GitHub Pages` 모두 success 확인 | `3513cf8` (목사님 업로드) |
 | 2026-12-20 | 피클(Happy Choi) | `index.html` | **유튜브 RSS 503 장애로 누락된 주일 라이브 반영** — RSS가 503을 내 05:42Z 스케줄 실행이 건너뛴 뒤, `@happy1ch/streams`·`/videos`에서 최신 설교를 추려 오늘 주일 라이브 2편(`nucsBtDGhcQ`「참된 믿음」·`8c18cCKJkVg`「종의 형제로 오신 하나님」)과 직전 설교 2편으로 `#sermon-iframe`·최근 설교 카드 4장을 갱신 | 이 커밋 |
 | 2026-12-18 | 외부 AI(Cursor·Grok) | `christmas/` | 글자 카드 v2를 `main`과 합침. 링크·OG·공유 주소를 `happych.org`로 맞춤(`?src=christmas-web` 유지). 누가복음 2:11을 개역개정 그대로 「곧 그리스도 주시니라」로 고침 | 이 커밋 |
@@ -114,6 +115,7 @@
 
 | 날짜 | 상태 | 내용 |
 |---|---|---|
+| 2026-12-20 | **업로드 대기** | `.github/workflows/deploy.yml` 설교 선별 개선본(`downloads/deploy.yml`) — 같은 설교의 `[라이브]`·요약(편집)본이 함께 있으면 요약본만 남기는 로직. GitHub 앱 토큰에 `workflows` 권한이 없어 목사님이 GitHub 웹 파일 업로드로 반영 필요 |
 | 2026-12-10 | **개통 대기** | 전도지 방문 통계 수집 엔드포인트(`GOSPEL_STATS_ENDPOINT`). 대시보드는 비공개 서재 `do-happy1ch.vercel.app/gospel-stats.html` |
 
 ---
