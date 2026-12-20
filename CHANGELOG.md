@@ -113,6 +113,7 @@
 
 | 날짜 | 상태 | 내용 |
 |---|---|---|
+| 2026-12-20 | **커밋 대기** | `.github/workflows/deploy.yml` 유튜브 RSS 503 대비 폴백 추가 — RSS에 `<yt:videoId>`가 없으면 `@happy1ch/streams`·`/videos` 페이지의 `ytInitialData`에서 최근 설교를 수집(제목 날짜 → 상대 시간 → watch 페이지 `publishDate` 순으로 날짜 판정, 라이브 우선, 한글 5글자 중복 제거). 새 워크플로(313줄)는 피클 GitHub 앱에 `workflows` 권한이 없어 직접 올리지 못해 목사님의 GitHub 웹 편집기 커밋을 기다리는 중. 반영되면 이 행을 4번 변경 이력으로 옮김 |
 | 2026-12-10 | **개통 대기** | 전도지 방문 통계 수집 엔드포인트(`GOSPEL_STATS_ENDPOINT`). 대시보드는 비공개 서재 `do-happy1ch.vercel.app/gospel-stats.html` |
 
 ---
