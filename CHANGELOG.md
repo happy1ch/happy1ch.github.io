@@ -58,7 +58,7 @@
 | `/robots.txt` | 검색 로봇 수집 규칙 | 자산 (2026-12-16 신규) |
 | `/86704d1e59ad70c89986dec15762a2e4.txt` | IndexNow 소유 확인 키 파일(네이버·빙 즉시 통보용) | 자산 (2026-12-16 신규) |
 
-배포: `main` 브랜치에 푸시하면 GitHub Actions(`.github/workflows/deploy.yml`)가 GitHub Pages로 자동 배포합니다. 설교 영상은 같은 워크플로가 주일·수요 스케줄에 맞춰 자동으로 최신화합니다.
+배포: `main` 브랜치에 푸시하면 GitHub Actions(`.github/workflows/deploy.yml`)가 GitHub Pages로 자동 배포합니다. 설교 영상은 같은 워크플로가 주일·수요 스케줄에 맞춰 자동으로 최신화합니다. (2026-12-20: 설교 선별 개선본 업로드가 `.github/workflows/deploy-2.yml`로 들어와 구 `deploy.yml`은 수동 비활성화 상태이고, 현재는 `deploy-2.yml`이 배포·스케줄을 담당 — 파일명 정리 대기)
 
 ---
 
@@ -66,7 +66,7 @@
 
 | 날짜 | 수정자 | 위치 | 무엇을 했나 | 커밋 |
 |---|---|---|---|---|
-| 2026-12-20 | 피클(Happy Choi) | `index.html` · `.github/workflows/deploy.yml` | **설교 영상 선별 개선 — 라이브·요약본 중복 시 요약본 우선** — 제목 키(`korean_key`)에서 `[라이브]` 등 대괄호 태그를 빼고 한글 앞 5글자로 묶으며, 같은 설교(제목 키가 같거나 · 같은 날 같은 예배 시간대이거나 · 같은 날 같은 성경 본문(책·장)이고 한쪽이 라이브·한쪽이 편집본)에 요약(편집)본이 있으면 `[라이브]`는 내리고 요약본만 남김(라이브만 있으면 라이브 유지). 최종 목록은 날짜 내림차순 정렬, 1번째를 `#sermon-iframe` 대표 영상으로. 현재 `index.html` 카드에서 12-16 수요 `[라이브]`(`-fuov8ePXSM`)를 빼고 요약본(`wf7ifeK1Gyw`)만 남긴 뒤 12-13 주일오전(`dRC7Y9FEKTM`)을 채워 반영. `deploy.yml` 수정본은 `downloads/deploy.yml`로 준비(목사님 GitHub 업로드 대기) | 이 커밋 |
+| 2026-12-20 | 피클(Happy Choi) · 최성광 목사님 | `index.html` · `.github/workflows/deploy-2.yml` | **설교 영상 선별 개선 — 라이브·요약본 중복 시 요약본 우선** — 제목 키(`korean_key`)에서 `[라이브]` 등 대괄호 태그를 빼고 한글 앞 5글자로 묶으며, 같은 설교(제목 키가 같거나 · 같은 날 같은 예배 시간대이거나 · 같은 날 같은 성경 본문(책·장)이고 한쪽이 라이브·한쪽이 편집본)에 요약(편집)본이 있으면 `[라이브]`는 내리고 요약본만 남김(라이브만 있으면 라이브 유지). 최종 목록은 날짜 내림차순 정렬, 1번째를 `#sermon-iframe` 대표 영상으로. 현재 `index.html` 카드에서 12-16 수요 `[라이브]`(`-fuov8ePXSM`)를 빼고 요약본(`wf7ifeK1Gyw`)만 남긴 뒤 12-13 주일오전(`dRC7Y9FEKTM`)을 채워 반영. 개선본(`downloads/deploy.yml`)은 목사님 GitHub 업로드로 `.github/workflows/deploy-2.yml`에 반영됨(구 `deploy.yml`과 별개 파일). 18:20 수동 실행(`workflow_dispatch`, 실행 `50606842916`) success — 로그에서 `merge` 4건(12-16 수요 `wf7ifeK1Gyw` 유지·`-fuov8ePXSM` 제외, 12-06 오후 `4B4F6YZy_b4` 유지·`EC2AXSLqTDo` 제외, 12-06 오전 `leBw--JoTmw` 유지·`2GJ3xTP1KxI` 제외, 12-02 수요 `s-tJJf3eK7Y` 유지·`vBCvEkEtmsI` 제외)과 카드 4장(`nucsBtDGhcQ`·`8c18cCKJkVg`·`wf7ifeK1Gyw`·`dRC7Y9FEKTM`) 확인, `index.html` 변경 없음. 이름이 같은 구 `deploy.yml`은 피클이 수동 비활성화(`disabled_manually`), 현재 `deploy-2.yml`만 `active` | 이 커밋 · `2659bd4` (목사님 업로드) |
 | 2026-12-20 | 피클(Happy Choi) | `.github/workflows/deploy.yml` | **유튜브 RSS 503 대비 폴백 추가** — RSS(`videos.xml`)에 `<yt:videoId>`가 없으면 `@happy1ch/streams`·`/videos` 페이지의 `ytInitialData`에서 최근 설교를 수집(제목 날짜 → 상대 시간 → `publishDate` 순으로 날짜 판정, 라이브 우선, 한글 5글자 중복 제거). 목사님 GitHub 업로드로 반영 후 수동 실행(`workflow_dispatch`, 실행 50598308847)에서 `Update sermon video`·`Deploy to GitHub Pages` 모두 success 확인 | `3513cf8` (목사님 업로드) |
 | 2026-12-20 | 피클(Happy Choi) | `index.html` | **유튜브 RSS 503 장애로 누락된 주일 라이브 반영** — RSS가 503을 내 05:42Z 스케줄 실행이 건너뛴 뒤, `@happy1ch/streams`·`/videos`에서 최신 설교를 추려 오늘 주일 라이브 2편(`nucsBtDGhcQ`「참된 믿음」·`8c18cCKJkVg`「종의 형제로 오신 하나님」)과 직전 설교 2편으로 `#sermon-iframe`·최근 설교 카드 4장을 갱신 | 이 커밋 |
 | 2026-12-18 | 외부 AI(Cursor·Grok) | `christmas/` | 글자 카드 v2를 `main`과 합침. 링크·OG·공유 주소를 `happych.org`로 맞춤(`?src=christmas-web` 유지). 누가복음 2:11을 개역개정 그대로 「곧 그리스도 주시니라」로 고침 | 이 커밋 |
@@ -115,7 +115,7 @@
 
 | 날짜 | 상태 | 내용 |
 |---|---|---|
-| 2026-12-20 | **업로드 대기** | `.github/workflows/deploy.yml` 설교 선별 개선본(`downloads/deploy.yml`) — 같은 설교의 `[라이브]`·요약(편집)본이 함께 있으면 요약본만 남기는 로직. GitHub 앱 토큰에 `workflows` 권한이 없어 목사님이 GitHub 웹 파일 업로드로 반영 필요 |
+| 2026-12-20 | **파일 정리 대기** | 설교 선별 개선 워크플로가 `.github/workflows/deploy-2.yml`로 업로드되어 수동 실행(`50606842916`) 검증 완료. 이름이 같은 구 `deploy.yml`은 피클이 수동 비활성화(`disabled_manually`)해 현재 `deploy-2.yml`만 active. GitHub 앱 토큰에 `workflows` 권한이 없어 피클은 워크플로 파일 수정 불가 → 목사님이 `downloads/deploy.yml`을 `.github/workflows/deploy.yml`에 덮어쓰기로 다시 올리거나 `deploy-2.yml`을 `deploy.yml`로 저장하고 `deploy-2.yml`을 삭제한 뒤, `deploy.yml`을 다시 활성화(`gh workflow enable deploy.yml`)하면 됨 |
 | 2026-12-10 | **개통 대기** | 전도지 방문 통계 수집 엔드포인트(`GOSPEL_STATS_ENDPOINT`). 대시보드는 비공개 서재 `do-happy1ch.vercel.app/gospel-stats.html` |
 
 ---
