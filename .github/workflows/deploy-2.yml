@@ -1,0 +1,455 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    - cron: '17 12 * * 6'  # 토 21:17 KST — 주일 예약 라이브 미리 반영
+    - cron: '47 0 * * 0'   # 일 09:47 KST — 주일 라이브 반영
+    - cron: '30 2 * * 0'   # 일 11:30 KST — 오전예배 시작
+    - cron: '0  5 * * 0'   # 일 14:00 KST — 오전예배 녹화 반영
+    - cron: '0  8 * * 0'   # 일 17:00 KST — 오후예배 녹화 반영
+    - cron: '37 9 * * 3'   # 수 18:37 KST — 수요 라이브 반영
+    - cron: '30 13 * * 3'  # 수 22:30 KST — 수요예배 녹화 반영
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Update sermon video (schedule / manual only)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          TMP="${RUNNER_TEMP:-/tmp}"
+          RSS_XML="$TMP/rss.xml"
+          YT_STREAMS="$TMP/yt_streams.html"
+          YT_VIDEOS="$TMP/yt_videos.html"
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+
+          # 1순위: YouTube RSS (channel UC2seq9scvYNM-_Inf3AFmag)
+          curl -s --max-time 30 -A "$UA" "https://www.youtube.com/feeds/videos.xml?channel_id=UC2seq9scvYNM-_Inf3AFmag" -o "$RSS_XML" || true
+          if grep -q '<yt:videoId>' "$RSS_XML" 2>/dev/null; then
+            echo "RSS feed OK"
+          else
+            # 2순위 폴백(RSS 503 등으로 <yt:videoId>가 없을 때): @happy1ch/streams·/videos 페이지의 ytInitialData에서 수집
+            echo "RSS feed has no video id (e.g. 503) — fallback: @happy1ch/streams + /videos"
+            curl -s --max-time 30 -A "$UA" -H "Accept-Language: ko-KR,ko;q=0.9" "https://www.youtube.com/@happy1ch/streams" -o "$YT_STREAMS" || true
+            curl -s --max-time 30 -A "$UA" -H "Accept-Language: ko-KR,ko;q=0.9" "https://www.youtube.com/@happy1ch/videos" -o "$YT_VIDEOS" || true
+          fi
+          export RSS_XML YT_STREAMS YT_VIDEOS
+
+          python3 - <<'EOF'
+          import html
+          import json
+          import os
+          import re
+          import urllib.request
+          from datetime import datetime, timedelta, timezone
+
+          KST = timezone(timedelta(hours=9))
+          UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+                '(KHTML, like Gecko) Chrome/120.0 Safari/537.36')
+          DATE_IN_TITLE = re.compile(r'(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})')
+          REL_KO = re.compile(r'(\d+)\s*(초|분|시간|일|주|개월|년)\s*전')
+          REL_EN = re.compile(r'(\d+)\s*(second|minute|hour|day|week|month|year)s?\s+ago')
+
+          # [라이브] 표기: 대괄호·괄호 태그, 맨 앞의 '라이브 ', #라이브
+          LIVE_TAG = re.compile(r'\[\s*라이브\s*\]|\(\s*라이브\s*\)|【\s*라이브\s*】|^\s*라이브(?:\s|["“\'「『])|#라이브')
+          # 제목 앞의 대괄호 태그([라이브], [설교] 등) — 한글 키에서 제외
+          BRACKET_TAG = re.compile(r'\[[^\]]*\]|【[^】]*】')
+
+          # 성경 책 이름·약어 → 약어 키 (책, 장) 비교용
+          BOOKS = {
+              '창세기': '창', '출애굽기': '출', '레위기': '레', '민수기': '민', '신명기': '신',
+              '여호수아': '수', '사사기': '삿', '룻기': '룻', '사무엘상': '삼상', '사무엘하': '삼하',
+              '열왕기상': '왕상', '열왕기하': '왕하', '역대상': '대상', '역대하': '대하', '에스라': '스',
+              '느헤미야': '느', '에스더': '에', '욥기': '욥', '시편': '시', '잠언': '잠', '전도서': '전',
+              '아가': '아', '이사야': '사', '예레미야애가': '애', '예레미야': '렘', '에스겔': '겔',
+              '다니엘': '단', '호세아': '호', '요엘': '욜', '아모스': '암', '오바댜': '옵', '요나': '욘',
+              '미가': '미', '나훔': '나', '하박국': '합', '스바냐': '습', '학개': '학', '스가랴': '슥',
+              '말라기': '말', '마태복음': '마', '마가복음': '막', '누가복음': '눅', '요한복음': '요',
+              '사도행전': '행', '로마서': '롬', '고린도전서': '고전', '고린도후서': '고후',
+              '갈라디아서': '갈', '에베소서': '엡', '빌립보서': '빌', '골로새서': '골',
+              '데살로니가전서': '살전', '데살로니가후서': '살후', '디모데전서': '딤전', '디모데후서': '딤후',
+              '디도서': '딛', '빌레몬서': '몬', '히브리서': '히', '야고보서': '약', '베드로전서': '벧전',
+              '베드로후서': '벧후', '요한일서': '요일', '요한이서': '요이', '요한삼서': '요삼',
+              '유다서': '유', '요한계시록': '계',
+              # 약어로 쓰인 제목 (편집본: '히 2:14-18', '벧전 2:11-12', '롬3:23-26' 등)
+              '삼상': '삼상', '삼하': '삼하', '왕상': '왕상', '왕하': '왕하', '고전': '고전', '고후': '고후',
+              '살전': '살전', '살후': '살후', '딤전': '딤전', '딤후': '딤후', '벧전': '벧전', '벧후': '벧후',
+              '요일': '요일', '요이': '요이', '요삼': '요삼',
+              '창': '창', '출': '출', '레': '레', '민': '민', '신': '신', '수': '수', '삿': '삿', '룻': '룻',
+              '스': '스', '느': '느', '에': '에', '욥': '욥', '시': '시', '잠': '잠', '전': '전', '아': '아',
+              '사': '사', '렘': '렘', '애': '애', '겔': '겔', '단': '단', '호': '호', '욜': '욜', '암': '암',
+              '옵': '옵', '욘': '욘', '미': '미', '나': '나', '합': '합', '습': '습', '학': '학', '슥': '슥',
+              '말': '말', '마': '마', '막': '막', '눅': '눅', '요': '요', '행': '행', '롬': '롬', '갈': '갈',
+              '엡': '엡', '빌': '빌', '골': '골', '딛': '딛', '몬': '몬', '히': '히', '약': '약', '유': '유',
+              '계': '계',
+          }
+          _SCRIPTURE_RE = re.compile(
+              r'(?<![가-힣])(' + '|'.join(sorted(map(re.escape, BOOKS), key=len, reverse=True)) + r')\s*(\d{1,3})\s*[:：]\s*(\d{1,3})'
+          )
+
+
+          def strip_tags(title):
+              """제목에서 [라이브] 같은 대괄호 태그와 맨 앞 '라이브 ' 낱말을 뺀 나머지."""
+              t = BRACKET_TAG.sub(' ', title or '')
+              t = re.sub(r'^\s*라이브\s+', '', t)
+              return t
+
+
+          def korean_key(title):
+              """중복 제거 키: [라이브] 등 태그를 뺀 제목에서 한글만 남겨 앞 5글자."""
+              return re.sub(r'[^가-힣]', '', strip_tags(title))[:5]
+
+
+          def is_live(entry):
+              """[라이브] 표기이거나 @happy1ch/streams(라이브 다시보기)에서 온 항목이면 라이브."""
+              if entry.get('src') == 0:  # 0 = /streams 탭
+                  return True
+              return bool(LIVE_TAG.search(entry.get('title') or ''))
+
+
+          def service_slot(text):
+              """예배 시간대: 주일오전 / 주일오후 / 수요 (모르면 빈 문자열)."""
+              t = re.sub(r'\s+', '', text or '')
+              if '주일오전' in t or '주일낮' in t:
+                  return '주일오전'
+              if '주일오후' in t:
+                  return '주일오후'
+              if '수요기도회' in t or '수요예배' in t:
+                  return '수요'
+              if '하이델베르크' in t or re.search(r'하이델\d*주일', t):
+                  return '주일오후'  # 하이델베르크 교리문답 설교는 주일오후예배
+              return ''
+
+
+          def scripture_keys(title):
+              """제목에서 (책 약어, 장) 집합. 예: '요한복음 1:12-13' → {('요', 1)}."""
+              out = set()
+              for m in _SCRIPTURE_RE.finditer(title or ''):
+                  out.add((BOOKS[m.group(1)], int(m.group(2))))
+              return out
+
+
+          def parse_rss(path):
+              """1순위: YouTube RSS(videos.xml)의 <entry> 목록."""
+              if not path:
+                  return []
+              try:
+                  with open(path, encoding='utf-8', errors='ignore') as f:
+                      rss = f.read()
+              except OSError:
+                  return []
+              entries = []
+              for e in re.findall(r'<entry>(.*?)</entry>', rss, re.S):
+                  m_id = re.search(r'<yt:videoId>([^<]+)', e)
+                  m_t = re.search(r'<title>([^<]*)', e)
+                  m_p = re.search(r'<published>([^<]+)', e)
+                  if not (m_id and m_t and m_p):
+                      continue
+                  try:
+                      d = datetime.fromisoformat(m_p.group(1).strip()).astimezone(KST)
+                  except ValueError:
+                      continue
+                  m_d = re.search(r'<media:description>(.*?)</media:description>', e, re.S)
+                  entries.append({
+                      'vid': m_id.group(1).strip(),
+                      'title': html.unescape(m_t.group(1)).strip(),
+                      'date': d.strftime('%Y.%m.%d'),
+                      'desc': html.unescape(m_d.group(1)) if m_d else '',
+                  })
+              return entries
+
+
+          def parse_channel_page(path):
+              """@happy1ch/streams·/videos 페이지의 ytInitialData에서 영상 카드(lockupViewModel)를 페이지 순서대로 뽑는다."""
+              if not path:
+                  return []
+              try:
+                  with open(path, encoding='utf-8', errors='ignore') as f:
+                      page = f.read()
+              except OSError:
+                  return []
+              m = re.search(r'var ytInitialData\s*=\s*(\{.*?\});</script>', page, re.S)
+              if not m:
+                  return []
+              try:
+                  data = json.loads(m.group(1))
+              except json.JSONDecodeError:
+                  return []
+              found = []
+
+              def walk(o):
+                  if isinstance(o, dict):
+                      lv = o.get('lockupViewModel')
+                      if isinstance(lv, dict) and lv.get('contentId'):
+                          found.append(lv)
+                      for v in o.values():
+                          walk(v)
+                  elif isinstance(o, list):
+                      for v in o:
+                          walk(v)
+
+              walk(data)
+              items = []
+              for lv in found:
+                  md = (lv.get('metadata') or {}).get('lockupMetadataViewModel') or {}
+                  title = ((md.get('title') or {}).get('content') or '').strip()
+                  rows = ((md.get('metadata') or {}).get('contentMetadataViewModel') or {}).get('metadataRows') or []
+                  meta = ' '.join(
+                      (pt.get('text') or {}).get('content', '')
+                      for r in rows for pt in (r.get('metadataParts') or [])
+                  )
+                  items.append({'vid': lv['contentId'], 'title': title, 'meta': meta})
+              return items
+
+
+          def title_date(title):
+              """제목 끝의 YYYY.MM.DD(또는 YYYY-MM-DD) 날짜."""
+              m = None
+              for m2 in DATE_IN_TITLE.finditer(title or ''):
+                  m = m2
+              if not m:
+                  return ''
+              return f'{int(m.group(1)):04d}.{int(m.group(2)):02d}.{int(m.group(3)):02d}'
+
+
+          def relative_date(meta, now):
+              """'1시간 전', '3일 전', '2주 전' 같은 상대 시간을 날짜로."""
+              m = REL_KO.search(meta)
+              if m:
+                  n, unit = int(m.group(1)), m.group(2)
+                  delta = {
+                      '초': timedelta(seconds=n), '분': timedelta(minutes=n), '시간': timedelta(hours=n),
+                      '일': timedelta(days=n), '주': timedelta(days=7 * n),
+                      '개월': timedelta(days=30 * n), '년': timedelta(days=365 * n),
+                  }[unit]
+                  return (now - delta).strftime('%Y.%m.%d')
+              m = REL_EN.search(meta)
+              if m:
+                  n, unit = int(m.group(1)), m.group(2)
+                  delta = {
+                      'second': timedelta(seconds=n), 'minute': timedelta(minutes=n), 'hour': timedelta(hours=n),
+                      'day': timedelta(days=n), 'week': timedelta(days=7 * n),
+                      'month': timedelta(days=30 * n), 'year': timedelta(days=365 * n),
+                  }[unit]
+                  return (now - delta).strftime('%Y.%m.%d')
+              return ''
+
+
+          def fetch_text(url):
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9'})
+                  with urllib.request.urlopen(req, timeout=15) as r:
+                      return r.read().decode('utf-8', 'ignore')
+              except Exception:
+                  return ''
+
+
+          def oembed_title(vid):
+              js = fetch_text(f'https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json')
+              try:
+                  return (json.loads(js).get('title') or '').strip()
+              except Exception:
+                  return ''
+
+
+          def watch_date(vid):
+              """watch 페이지 메타의 publishDate(YYYY-MM-DD). (현재는 봇 차단으로 비어 있을 수 있음)"""
+              page = fetch_text(f'https://www.youtube.com/watch?v={vid}')
+              m = re.search(r'"publishDate":"(\d{4}-\d{2}-\d{2})', page) or re.search(r'"uploadDate":"(\d{4}-\d{2}-\d{2})', page)
+              return m.group(1).replace('-', '.') if m else ''
+
+
+          def fallback_entries():
+              """2순위 폴백: RSS에 <yt:videoId>가 없을 때(예: 503) @happy1ch/streams + /videos 페이지에서 수집."""
+              now = datetime.now(KST)
+              streams = parse_channel_page(os.environ.get('YT_STREAMS', ''))
+              videos = parse_channel_page(os.environ.get('YT_VIDEOS', ''))
+              merged, seen_ids = [], set()
+              for src, items in enumerate((streams, videos)):  # 0=라이브(/streams), 1=업로드(/videos)
+                  for idx, it in enumerate(items):
+                      if it['vid'] in seen_ids:
+                          continue
+                      seen_ids.add(it['vid'])
+                      date = title_date(it['title']) or relative_date(it['meta'], now)
+                      if not date:
+                          date = watch_date(it['vid']) or now.strftime('%Y.%m.%d')
+                      merged.append({
+                          'vid': it['vid'], 'title': it['title'], 'date': date,
+                          'src': src, 'idx': idx,
+                      })
+              # 최신순(날짜 내림차순), 같은 날짜면 라이브(/streams) 우선 → 페이지 순서
+              merged.sort(key=lambda e: (e['date'], -e['src'], -e['idx']), reverse=True)
+              for e in merged:
+                  if not e['title']:
+                      e['title'] = oembed_title(e['vid'])
+              return merged
+
+
+          def annotate(entries):
+              """각 항목에 라이브 여부·제목 키·제목 날짜·예배 시간대·본문(책,장)을 붙인다."""
+              for i, e in enumerate(entries):
+                  e['_i'] = i
+                  e['live'] = is_live(e)
+                  e['key'] = korean_key(e['title'])
+                  e['title_date'] = title_date(e['title']) or e.get('date', '')
+                  # 편집본 설명문에는 교회 예배 시간표(주일오전·주일오후·수요기도회)가 모두 들어 있어 제목만 본다.
+                  # 라이브 다시보기는 설명문이 '주일오전예배'처럼 예배 이름뿐이라 제목에 없을 때만 설명문을 본다.
+                  e['slot'] = service_slot(e['title']) or (service_slot(e.get('desc') or '') if e['live'] else '')
+                  e['scriptures'] = scripture_keys(e['title'])
+              return entries
+
+
+          def same_sermon(a, b):
+              """같은 설교의 다른 업로드(라이브 다시보기 ↔ 설교 요약·편집본)인지 판정."""
+              slot_a, slot_b = a.get('slot') or '', b.get('slot') or ''
+              if slot_a and slot_b and slot_a != slot_b:
+                  return False  # 같은 날 주일오전·주일오후처럼 시간대가 다르면 다른 설교
+              # 1) 제목 키(한글 앞 5글자)가 같을 때
+              if a['key'] and a['key'] == b['key']:
+                  return True
+              # 2) 같은 날짜 + 같은 예배 시간대
+              if slot_a and slot_b and slot_a == slot_b and a['title_date'] == b['title_date']:
+                  return True
+              # 3) 같은 날짜 + 같은 성경 본문(책·장)이고, 한쪽은 라이브·한쪽은 편집본일 때
+              #    (예: [라이브] "우리의 중보자" ↔ 하나님의 의를 만족시킬 수 없는 인간 — 제목이 달라도 같은 설교)
+              if (a['live'] != b['live'] and a['title_date'] == b['title_date']
+                      and a['scriptures'] and (a['scriptures'] & b['scriptures'])):
+                  return True
+              return False
+
+
+          def select_sermons(entries):
+              """같은 설교 묶음에서 비라이브(요약·편집본)를 우선 선택하고 최신순으로 정렬해 돌려준다."""
+              entries = annotate(entries)
+              n = len(entries)
+              parent = list(range(n))
+
+              def find(x):
+                  while parent[x] != x:
+                      parent[x] = parent[parent[x]]
+                      x = parent[x]
+                  return x
+
+              for i in range(n):
+                  for j in range(i + 1, n):
+                      if find(i) != find(j) and same_sermon(entries[i], entries[j]):
+                          parent[find(j)] = find(i)
+
+              groups = {}
+              for i in range(n):
+                  groups.setdefault(find(i), []).append(entries[i])
+
+              chosen = []
+              for g in groups.values():
+                  non_live = [e for e in g if not e['live']]
+                  pick = min(non_live, key=lambda e: e['_i']) if non_live else g[0]
+                  dropped = [e for e in g if e is not pick]
+                  if dropped:
+                      print(f'  merge: keep {pick["vid"]} ({"live" if pick["live"] else "summary"}) | {pick["title"]}'
+                            + ''.join(f'  <= drop {e["vid"]} ({"live" if e["live"] else "summary"}) | {e["title"]}' for e in dropped))
+                  chosen.append(pick)
+              chosen.sort(key=lambda e: e['_i'])
+              chosen.sort(key=lambda e: e['date'], reverse=True)  # 날짜 내림차순(같은 날은 원래 순서 유지)
+              return chosen
+
+
+          def main():
+              entries = parse_rss(os.environ.get('RSS_XML', ''))
+              source = 'RSS'
+              if not entries:
+                  entries = fallback_entries()
+                  source = 'fallback (@happy1ch/streams + /videos)'
+              print(f'Source: {source}, entries: {len(entries)}')
+              if not entries:
+                  print('No video id found, skip')
+                  return
+
+              selected = select_sermons(entries)
+              if not selected:
+                  print('No sermon selected, skip')
+                  return
+
+              with open('index.html', 'r', encoding='utf-8') as f:
+                  content = f.read()
+
+              vid = selected[0]['vid']
+              print(f'Latest video: {vid}')
+              content = re.sub(
+                  r'src="https://www\.youtube\.com/embed/[^"]*"',
+                  f'src="https://www.youtube.com/embed/{vid}?rel=0&modestbranding=1"',
+                  content,
+              )
+
+              # 최근 설교 4편 카드 갱신 — 같은 설교는 비라이브(요약·편집본)만, 라이브만 있으면 라이브 유지
+              cards = []
+              for e in selected[:4]:
+                  title_html = html.escape(e['title'], quote=True)
+                  cards.append(
+                      f'        <a class="sermon-card" href="https://www.youtube.com/watch?v={e["vid"]}" target="_blank" rel="noopener">'
+                      f'<img src="https://i.ytimg.com/vi/{e["vid"]}/hqdefault.jpg" alt="" loading="lazy" decoding="async" />'
+                      f'<div class="sermon-body"><h3>{title_html}</h3><p>{e["date"]}</p></div></a>'
+                  )
+                  print(f'  card {len(cards)}: {e["vid"]} | {e["title"]} | {e["date"]} | {"live" if e["live"] else "summary"}')
+
+              if cards:
+                  content = re.sub(
+                      r'(<!-- SERMONS:START[^>]*-->\n).*?(\n\s*<!-- SERMONS:END -->)',
+                      lambda m: m.group(1) + '\n'.join(cards) + m.group(2),
+                      content, flags=re.S,
+                  )
+
+              with open('index.html', 'w', encoding='utf-8') as f:
+                  f.write(content)
+              print(f'Sermon updated to: {vid}, recent cards: {len(cards)}')
+
+
+          if __name__ == '__main__':
+              main()
+          EOF
+
+      # 새 영상 ID를 저장소에 커밋 -> 저장소 활동이 생겨 GitHub가 60일 무활동으로 워크플로를 끄는 것을 방지
+      - name: Commit updated video id (keepalive)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet index.html; then
+            git add index.html
+            git commit -m "chore: 최신 설교 영상 반영"
+          fi
+          LAST=$(git log -1 --format=%ct)
+          NOW=$(date +%s)
+          if [ $(( (NOW - LAST) / 86400 )) -ge 30 ]; then
+            git commit --allow-empty -m "chore: keepalive"
+          fi
+          git push || echo "push skipped"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
