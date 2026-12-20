@@ -35,54 +35,252 @@ jobs:
       - name: Update sermon video (schedule / manual only)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
-          RSS=$(curl -s "https://www.youtube.com/feeds/videos.xml?channel_id=UC2seq9scvYNM-_Inf3AFmag")
-          VIDEO_ID=$(echo "$RSS" | grep -o '<yt:videoId>[^<]*' | sed 's/<yt:videoId>//' | head -1)
-          echo "Latest video: $VIDEO_ID"
-          if [ -z "$VIDEO_ID" ]; then echo "No video id found, skip"; exit 0; fi
-          export VIDEO_ID RSS
+          TMP="${RUNNER_TEMP:-/tmp}"
+          RSS_XML="$TMP/rss.xml"
+          YT_STREAMS="$TMP/yt_streams.html"
+          YT_VIDEOS="$TMP/yt_videos.html"
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36"
+
+          # 1순위: YouTube RSS (channel UC2seq9scvYNM-_Inf3AFmag)
+          curl -s --max-time 30 -A "$UA" "https://www.youtube.com/feeds/videos.xml?channel_id=UC2seq9scvYNM-_Inf3AFmag" -o "$RSS_XML" || true
+          if grep -q '<yt:videoId>' "$RSS_XML" 2>/dev/null; then
+            echo "RSS feed OK"
+          else
+            # 2순위 폴백(RSS 503 등으로 <yt:videoId>가 없을 때): @happy1ch/streams·/videos 페이지의 ytInitialData에서 수집
+            echo "RSS feed has no video id (e.g. 503) — fallback: @happy1ch/streams + /videos"
+            curl -s --max-time 30 -A "$UA" -H "Accept-Language: ko-KR,ko;q=0.9" "https://www.youtube.com/@happy1ch/streams" -o "$YT_STREAMS" || true
+            curl -s --max-time 30 -A "$UA" -H "Accept-Language: ko-KR,ko;q=0.9" "https://www.youtube.com/@happy1ch/videos" -o "$YT_VIDEOS" || true
+          fi
+          export RSS_XML YT_STREAMS YT_VIDEOS
+
           python3 - <<'EOF'
-          import re, os
-          from datetime import datetime, timedelta
-          with open('index.html', 'r', encoding='utf-8') as f:
-              content = f.read()
-          vid = os.environ['VIDEO_ID']
-          content = re.sub(
-              r'src="https://www\.youtube\.com/embed/[^"]*"',
-              f'src="https://www.youtube.com/embed/{vid}?rel=0&modestbranding=1"',
-              content
-          )
-          # 최근 설교 4편 카드 갱신 (같은 설교의 중복 업로드는 제목 앞 5글자로 걸러냄)
-          rss = os.environ.get('RSS', '')
-          cards, seen = [], set()
-          for e in re.findall(r'<entry>(.*?)</entry>', rss, re.S):
-              m_id = re.search(r'<yt:videoId>([^<]+)', e)
-              m_t = re.search(r'<title>([^<]*)', e)
-              m_p = re.search(r'<published>([^<]+)', e)
-              if not (m_id and m_t and m_p):
-                  continue
-              title = m_t.group(1)
-              key = re.sub(r'[^가-힣]', '', re.sub(r'&[a-z]+;', '', title))[:5]
-              if key in seen:
-                  continue
-              seen.add(key)
-              d = datetime.fromisoformat(m_p.group(1)) + timedelta(hours=9)
-              vid_i = m_id.group(1)
-              cards.append(
-                  f'        <a class="sermon-card" href="https://www.youtube.com/watch?v={vid_i}" target="_blank" rel="noopener">'
-                  f'<img src="https://i.ytimg.com/vi/{vid_i}/hqdefault.jpg" alt="" loading="lazy" decoding="async" />'
-                  f'<div class="sermon-body"><h3>{title}</h3><p>{d:%Y.%m.%d}</p></div></a>'
-              )
-              if len(cards) == 4:
-                  break
-          if cards:
+          import html
+          import json
+          import os
+          import re
+          import urllib.request
+          from datetime import datetime, timedelta, timezone
+
+          KST = timezone(timedelta(hours=9))
+          UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
+                '(KHTML, like Gecko) Chrome/120.0 Safari/537.36')
+          DATE_IN_TITLE = re.compile(r'(20\d{2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{1,2})')
+          REL_KO = re.compile(r'(\d+)\s*(초|분|시간|일|주|개월|년)\s*전')
+          REL_EN = re.compile(r'(\d+)\s*(second|minute|hour|day|week|month|year)s?\s+ago')
+
+
+          def korean_key(title):
+              """기존 중복 제거 규칙: 제목에서 한글만 남겨 앞 5글자."""
+              return re.sub(r'[^가-힣]', '', title)[:5]
+
+
+          def parse_rss(path):
+              """1순위: YouTube RSS(videos.xml)의 <entry> 목록."""
+              if not path:
+                  return []
+              try:
+                  with open(path, encoding='utf-8', errors='ignore') as f:
+                      rss = f.read()
+              except OSError:
+                  return []
+              entries = []
+              for e in re.findall(r'<entry>(.*?)</entry>', rss, re.S):
+                  m_id = re.search(r'<yt:videoId>([^<]+)', e)
+                  m_t = re.search(r'<title>([^<]*)', e)
+                  m_p = re.search(r'<published>([^<]+)', e)
+                  if not (m_id and m_t and m_p):
+                      continue
+                  try:
+                      d = datetime.fromisoformat(m_p.group(1).strip()) + timedelta(hours=9)
+                  except ValueError:
+                      continue
+                  entries.append({
+                      'vid': m_id.group(1).strip(),
+                      'title': html.unescape(m_t.group(1)).strip(),
+                      'date': d.strftime('%Y.%m.%d'),
+                  })
+              return entries
+
+
+          def parse_channel_page(path):
+              """@happy1ch/streams·/videos 페이지의 ytInitialData에서 영상 카드(lockupViewModel)를 페이지 순서대로 뽑는다."""
+              if not path:
+                  return []
+              try:
+                  with open(path, encoding='utf-8', errors='ignore') as f:
+                      page = f.read()
+              except OSError:
+                  return []
+              m = re.search(r'var ytInitialData\s*=\s*(\{.*?\});</script>', page, re.S)
+              if not m:
+                  return []
+              try:
+                  data = json.loads(m.group(1))
+              except json.JSONDecodeError:
+                  return []
+              found = []
+
+              def walk(o):
+                  if isinstance(o, dict):
+                      lv = o.get('lockupViewModel')
+                      if isinstance(lv, dict) and lv.get('contentId'):
+                          found.append(lv)
+                      for v in o.values():
+                          walk(v)
+                  elif isinstance(o, list):
+                      for v in o:
+                          walk(v)
+
+              walk(data)
+              items = []
+              for lv in found:
+                  md = (lv.get('metadata') or {}).get('lockupMetadataViewModel') or {}
+                  title = ((md.get('title') or {}).get('content') or '').strip()
+                  rows = ((md.get('metadata') or {}).get('contentMetadataViewModel') or {}).get('metadataRows') or []
+                  meta = ' '.join(
+                      (pt.get('text') or {}).get('content', '')
+                      for r in rows for pt in (r.get('metadataParts') or [])
+                  )
+                  items.append({'vid': lv['contentId'], 'title': title, 'meta': meta})
+              return items
+
+
+          def title_date(title):
+              """제목 끝의 YYYY.MM.DD(또는 YYYY-MM-DD) 날짜."""
+              m = None
+              for m2 in DATE_IN_TITLE.finditer(title):
+                  m = m2
+              if not m:
+                  return ''
+              return f'{int(m.group(1)):04d}.{int(m.group(2)):02d}.{int(m.group(3)):02d}'
+
+
+          def relative_date(meta, now):
+              """'1시간 전', '3일 전', '2주 전' 같은 상대 시간을 날짜로."""
+              m = REL_KO.search(meta)
+              if m:
+                  n, unit = int(m.group(1)), m.group(2)
+                  delta = {
+                      '초': timedelta(seconds=n), '분': timedelta(minutes=n), '시간': timedelta(hours=n),
+                      '일': timedelta(days=n), '주': timedelta(days=7 * n),
+                      '개월': timedelta(days=30 * n), '년': timedelta(days=365 * n),
+                  }[unit]
+                  return (now - delta).strftime('%Y.%m.%d')
+              m = REL_EN.search(meta)
+              if m:
+                  n, unit = int(m.group(1)), m.group(2)
+                  delta = {
+                      'second': timedelta(seconds=n), 'minute': timedelta(minutes=n), 'hour': timedelta(hours=n),
+                      'day': timedelta(days=n), 'week': timedelta(days=7 * n),
+                      'month': timedelta(days=30 * n), 'year': timedelta(days=365 * n),
+                  }[unit]
+                  return (now - delta).strftime('%Y.%m.%d')
+              return ''
+
+
+          def fetch_text(url):
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9'})
+                  with urllib.request.urlopen(req, timeout=15) as r:
+                      return r.read().decode('utf-8', 'ignore')
+              except Exception:
+                  return ''
+
+
+          def oembed_title(vid):
+              js = fetch_text(f'https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={vid}&format=json')
+              try:
+                  return (json.loads(js).get('title') or '').strip()
+              except Exception:
+                  return ''
+
+
+          def watch_date(vid):
+              """watch 페이지 메타의 publishDate(YYYY-MM-DD). (현재는 봇 차단으로 비어 있을 수 있음)"""
+              page = fetch_text(f'https://www.youtube.com/watch?v={vid}')
+              m = re.search(r'"publishDate":"(\d{4}-\d{2}-\d{2})', page) or re.search(r'"uploadDate":"(\d{4}-\d{2}-\d{2})', page)
+              return m.group(1).replace('-', '.') if m else ''
+
+
+          def fallback_entries():
+              """2순위 폴백: RSS에 <yt:videoId>가 없을 때(예: 503) @happy1ch/streams + /videos 페이지에서 수집."""
+              now = datetime.now(KST)
+              streams = parse_channel_page(os.environ.get('YT_STREAMS', ''))
+              videos = parse_channel_page(os.environ.get('YT_VIDEOS', ''))
+              merged, seen_ids = [], set()
+              for src, items in enumerate((streams, videos)):  # 0=라이브(/streams), 1=업로드(/videos)
+                  for idx, it in enumerate(items):
+                      if it['vid'] in seen_ids:
+                          continue
+                      seen_ids.add(it['vid'])
+                      date = title_date(it['title']) or relative_date(it['meta'], now)
+                      if not date:
+                          date = watch_date(it['vid']) or now.strftime('%Y.%m.%d')
+                      merged.append({
+                          'vid': it['vid'], 'title': it['title'], 'date': date,
+                          'src': src, 'idx': idx,
+                      })
+              # 최신순(날짜 내림차순), 같은 날짜면 라이브(/streams) 우선 → 페이지 순서
+              merged.sort(key=lambda e: (e['date'], -e['src'], -e['idx']), reverse=True)
+              for e in merged:
+                  if not e['title']:
+                      e['title'] = oembed_title(e['vid'])
+              return merged
+
+
+          def main():
+              entries = parse_rss(os.environ.get('RSS_XML', ''))
+              source = 'RSS'
+              if not entries:
+                  entries = fallback_entries()
+                  source = 'fallback (@happy1ch/streams + /videos)'
+              print(f'Source: {source}, entries: {len(entries)}')
+              if not entries:
+                  print('No video id found, skip')
+                  return
+
+              with open('index.html', 'r', encoding='utf-8') as f:
+                  content = f.read()
+
+              vid = entries[0]['vid']
+              print(f'Latest video: {vid}')
               content = re.sub(
-                  r'(<!-- SERMONS:START[^>]*-->\n).*?(\n\s*<!-- SERMONS:END -->)',
-                  lambda m: m.group(1) + '\n'.join(cards) + m.group(2),
-                  content, flags=re.S
+                  r'src="https://www\.youtube\.com/embed/[^"]*"',
+                  f'src="https://www.youtube.com/embed/{vid}?rel=0&modestbranding=1"',
+                  content,
               )
-          with open('index.html', 'w', encoding='utf-8') as f:
-              f.write(content)
-          print(f'Sermon updated to: {vid}, recent cards: {len(cards)}')
+
+              # 최근 설교 4편 카드 갱신 (같은 설교의 중복 업로드는 제목 앞 한글 5글자로 걸러냄)
+              cards, seen = [], set()
+              for e in entries:
+                  key = korean_key(e['title'])
+                  if key in seen:
+                      continue
+                  seen.add(key)
+                  title_html = html.escape(e['title'], quote=True)
+                  cards.append(
+                      f'        <a class="sermon-card" href="https://www.youtube.com/watch?v={e["vid"]}" target="_blank" rel="noopener">'
+                      f'<img src="https://i.ytimg.com/vi/{e["vid"]}/hqdefault.jpg" alt="" loading="lazy" decoding="async" />'
+                      f'<div class="sermon-body"><h3>{title_html}</h3><p>{e["date"]}</p></div></a>'
+                  )
+                  print(f'  card {len(cards)}: {e["vid"]} | {e["title"]} | {e["date"]}')
+                  if len(cards) == 4:
+                      break
+
+              if cards:
+                  content = re.sub(
+                      r'(<!-- SERMONS:START[^>]*-->\n).*?(\n\s*<!-- SERMONS:END -->)',
+                      lambda m: m.group(1) + '\n'.join(cards) + m.group(2),
+                      content, flags=re.S,
+                  )
+
+              with open('index.html', 'w', encoding='utf-8') as f:
+                  f.write(content)
+              print(f'Sermon updated to: {vid}, recent cards: {len(cards)}')
+
+
+          if __name__ == '__main__':
+              main()
           EOF
 
       # 새 영상 ID를 저장소에 커밋 -> 저장소 활동이 생겨 GitHub가 60일 무활동으로 워크플로를 끄는 것을 방지
