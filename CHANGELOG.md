@@ -66,6 +66,7 @@
 
 | 날짜 | 수정자 | 위치 | 무엇을 했나 | 커밋 |
 |---|---|---|---|---|
+| 2026-12-20 | 피클(Happy Choi) | `.github/workflows/deploy.yml` | **유튜브 RSS 503 대비 폴백 추가** — RSS(`videos.xml`)에 `<yt:videoId>`가 없으면 `@happy1ch/streams`·`/videos` 페이지의 `ytInitialData`에서 최근 설교를 수집(제목 날짜 → 상대 시간 → `publishDate` 순으로 날짜 판정, 라이브 우선, 한글 5글자 중복 제거). 목사님 GitHub 업로드로 반영 후 수동 실행(`workflow_dispatch`, 실행 50598308847)에서 `Update sermon video`·`Deploy to GitHub Pages` 모두 success 확인 | `3513cf8` (목사님 업로드) |
 | 2026-12-20 | 피클(Happy Choi) | `index.html` | **유튜브 RSS 503 장애로 누락된 주일 라이브 반영** — RSS가 503을 내 05:42Z 스케줄 실행이 건너뛴 뒤, `@happy1ch/streams`·`/videos`에서 최신 설교를 추려 오늘 주일 라이브 2편(`nucsBtDGhcQ`「참된 믿음」·`8c18cCKJkVg`「종의 형제로 오신 하나님」)과 직전 설교 2편으로 `#sermon-iframe`·최근 설교 카드 4장을 갱신 | 이 커밋 |
 | 2026-12-18 | 외부 AI(Cursor·Grok) | `christmas/` | 글자 카드 v2를 `main`과 합침. 링크·OG·공유 주소를 `happych.org`로 맞춤(`?src=christmas-web` 유지). 누가복음 2:11을 개역개정 그대로 「곧 그리스도 주시니라」로 고침 | 이 커밋 |
 | 2026-12-16 | 피클(Happy Choi) | `sitemap.xml`·`robots.txt` 신규, 나머지 HTML | **검색엔진 등록 기반 마련** — ① 공개 14쪽을 담은 `sitemap.xml` 신규(대표 주소 `happych.org` 기준, `lastmod`·`changefreq`·`priority` 포함) ② `robots.txt` 신규 — 전체 허용 + `Sitemap:` 한 줄, `/54th/`(동기회 회의록·회비 장부·회원 주소록)·`/passport/`·`/my homepage/`(개인 사진)만 검색 차단 ③ `sp6.html`·`30years-pastors.html`·`voice-lab/`·`obs-overlay.html`·`shorts.html`·`privacy.html`에 `canonical`·`og:url` 추가 ④ `index.html`에 교회 구조화 데이터(JSON-LD, `Church`) 추가 | 이 커밋 |
@@ -113,7 +114,6 @@
 
 | 날짜 | 상태 | 내용 |
 |---|---|---|
-| 2026-12-20 | **커밋 대기** | `.github/workflows/deploy.yml` 유튜브 RSS 503 대비 폴백 추가 — RSS에 `<yt:videoId>`가 없으면 `@happy1ch/streams`·`/videos` 페이지의 `ytInitialData`에서 최근 설교를 수집(제목 날짜 → 상대 시간 → watch 페이지 `publishDate` 순으로 날짜 판정, 라이브 우선, 한글 5글자 중복 제거). 새 워크플로(313줄)는 피클 GitHub 앱에 `workflows` 권한이 없어 직접 올리지 못해 목사님의 GitHub 웹 편집기 커밋을 기다리는 중. 반영되면 이 행을 4번 변경 이력으로 옮김 |
 | 2026-12-10 | **개통 대기** | 전도지 방문 통계 수집 엔드포인트(`GOSPEL_STATS_ENDPOINT`). 대시보드는 비공개 서재 `do-happy1ch.vercel.app/gospel-stats.html` |
 
 ---
