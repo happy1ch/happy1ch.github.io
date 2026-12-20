@@ -66,6 +66,7 @@
 
 | 날짜 | 수정자 | 위치 | 무엇을 했나 | 커밋 |
 |---|---|---|---|---|
+| 2026-12-20 | 피클(Happy Choi) | `index.html` | **유튜브 RSS 503 장애로 누락된 주일 라이브 반영** — RSS가 503을 내 05:42Z 스케줄 실행이 건너뛴 뒤, `@happy1ch/streams`·`/videos`에서 최신 설교를 추려 오늘 주일 라이브 2편(`nucsBtDGhcQ`「참된 믿음」·`8c18cCKJkVg`「종의 형제로 오신 하나님」)과 직전 설교 2편으로 `#sermon-iframe`·최근 설교 카드 4장을 갱신 | 이 커밋 |
 | 2026-12-18 | 외부 AI(Cursor·Grok) | `christmas/` | 글자 카드 v2를 `main`과 합침. 링크·OG·공유 주소를 `happych.org`로 맞춤(`?src=christmas-web` 유지). 누가복음 2:11을 개역개정 그대로 「곧 그리스도 주시니라」로 고침 | 이 커밋 |
 | 2026-12-16 | 피클(Happy Choi) | `sitemap.xml`·`robots.txt` 신규, 나머지 HTML | **검색엔진 등록 기반 마련** — ① 공개 14쪽을 담은 `sitemap.xml` 신규(대표 주소 `happych.org` 기준, `lastmod`·`changefreq`·`priority` 포함) ② `robots.txt` 신규 — 전체 허용 + `Sitemap:` 한 줄, `/54th/`(동기회 회의록·회비 장부·회원 주소록)·`/passport/`·`/my homepage/`(개인 사진)만 검색 차단 ③ `sp6.html`·`30years-pastors.html`·`voice-lab/`·`obs-overlay.html`·`shorts.html`·`privacy.html`에 `canonical`·`og:url` 추가 ④ `index.html`에 교회 구조화 데이터(JSON-LD, `Church`) 추가 | 이 커밋 |
 | 2026-12-16 | 피클(Happy Choi) | 전체 11개 HTML | **대표 주소를 `happych.org`로 통일** — `index.html`·`about.html`·`pastor.html`·`gallery.html`·`gospel/`·`gospel/newcomer.html`·`christmas/`·`guide/`·`sp6.html`·`30years-pastors.html`·`voice-lab/`의 `canonical`·`og:url`·`og:image`·`og:image:secure_url`·`twitter:image`를 `https://happych.org/...`로 변경. 페이지 안의 교회 홈·내부 링크, 공유 링크(`SHARE_URL`·복사용 주소)·음성 진단 공유 문구도 같은 주소로 맞춤. QR 이미지에 인쇄된 옛 주소 안내 문구(alt)와 옛 이력 기록은 그대로 둠 | 이 커밋 |
