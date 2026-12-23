@@ -413,12 +413,6 @@
     .live-actions { display: flex; flex-direction: column; gap: 10px; flex: 0 1 auto; min-width: 220px; }
     .live-btn-main { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--gold); color: var(--navy); padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; box-shadow: 0 4px 20px rgba(0,0,0,0.25); transition: transform 0.2s; }
     .live-btn-main:hover { transform: translateY(-2px); }
-    .live-btn-sub { display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); color: #fff; border: 1.5px solid rgba(255,255,255,0.55); padding: 11px 24px; border-radius: 999px; font-family: inherit; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: background 0.2s; }
-    .live-btn-sub:hover { background: rgba(255,255,255,0.16); }
-    .live-player { margin-top: 20px; }
-    .live-player-frame { position: relative; width: 100%; aspect-ratio: 16/9; background: #000; border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.18); }
-    .live-player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .live-player-note { font-size: 0.85rem; color: var(--gray); margin-top: 10px; }
     @media (max-width: 760px) { .live-card { padding: 24px 22px; } .live-card h3 { font-size: 1.3rem; } .live-actions { width: 100%; min-width: 0; } }
 
     /* ── NEWCOMER ── */
@@ -569,12 +563,7 @@
         </div>
         <div class="live-actions">
           <a class="live-btn-main" href="https://www.youtube.com/@happy1ch/live" target="_blank" rel="noopener">▶ 실시간 예배 라이브 보기</a>
-          <button type="button" class="live-btn-sub" id="live-inline-btn" aria-expanded="false" aria-controls="live-player">이 자리에서 보기</button>
         </div>
-      </div>
-      <div class="live-player" id="live-player" hidden>
-        <div class="live-player-frame" id="live-player-frame"></div>
-        <p class="live-player-note">예배 시간이 아니어서 지금 공개된 라이브가 없으면 화면이 비어 있을 수 있습니다. 그럴 때는 아래 최신 설교를 이용해 주세요.</p>
       </div>
 
       <div class="sermon-grid">
@@ -712,31 +701,6 @@
     document.addEventListener('keydown',function(e){ if(e.key==='Escape') setOpen(false); });
   })();
   document.querySelectorAll('.copy-year').forEach(function(el){el.textContent=new Date().getFullYear();});
-  (function(){
-    var btn=document.getElementById('live-inline-btn'), box=document.getElementById('live-player'), frame=document.getElementById('live-player-frame');
-    if(!btn||!box||!frame) return;
-    btn.addEventListener('click',function(){
-      if(box.hasAttribute('hidden')){
-        if(!frame.firstChild){
-          var ifr=document.createElement('iframe');
-          ifr.src='https://www.youtube.com/embed/live_stream?channel=UC2seq9scvYNM-_Inf3AFmag';
-          ifr.title='행복한교회 실시간 예배 라이브';
-          ifr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-          ifr.allowFullscreen=true;
-          ifr.referrerPolicy='strict-origin-when-cross-origin';
-          frame.appendChild(ifr);
-        }
-        box.removeAttribute('hidden');
-        btn.setAttribute('aria-expanded','true');
-        btn.textContent='플레이어 접기';
-      } else {
-        frame.innerHTML='';
-        box.setAttribute('hidden','');
-        btn.setAttribute('aria-expanded','false');
-        btn.textContent='이 자리에서 보기';
-      }
-    });
-  })();
 </script>
 </body>
 </html>
